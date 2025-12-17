@@ -1,0 +1,4191 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quit Boost</title>
+
+<style>
+/* ================= GLOBAL VARIABLES ================= */
+:root{
+  --bg:#ffffff;
+  --bg-soft:#f6f8f8;
+  --accent:#009688;
+  --text:#222;
+  --text-soft:#666;
+  --radius:18px;
+  --shadow:0 6px 18px rgba(0,0,0,0.06);
+  --font-base:22px;
+}
+
+body{
+  margin:0;
+  font-family: system-ui, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-size:var(--font-base);
+}
+
+/* ================= HEADER ================= */
+header{
+  position:sticky;
+  top:0;
+  background:var(--bg);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 16px;
+  box-shadow:var(--shadow);
+  z-index:10;
+}
+
+#backBtn{
+  cursor:pointer;
+  font-size:1.2em;
+}
+
+header .title{
+  font-weight:600;
+}
+
+header .font span{
+  margin-left:10px;
+  cursor:pointer;
+  color:var(--text-soft);
+}
+
+/* ================= MAIN ================= */
+main{
+  padding:16px 16px 110px;
+}
+
+/* ================= CARDS ================= */
+.card{
+  background:var(--bg-soft);
+  border-radius:var(--radius);
+  padding:18px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+}
+
+/* ================= BUTTON ================= */
+.primary{
+  width:100%;
+  padding:16px;
+  border:none;
+  border-radius:var(--radius);
+  background:var(--accent);
+  color:#fff;
+  font-size:1em;
+  cursor:pointer;
+}
+
+/* ================= DAY LIST ================= */
+.day{
+  background:#fff;
+  padding:14px;
+  border-radius:14px;
+  margin-bottom:10px;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+}
+
+/* ================= THEME BUTTON ================= */
+.theme-btn{
+  background:#fff;
+  padding:14px;
+  border-radius:14px;
+  margin-bottom:12px;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+}
+
+/* ================= NAV ================= */
+nav{
+  position:fixed;
+  bottom:10px;
+  left:10px;
+  right:10px;
+  background:#fff;
+  border-radius:22px;
+  display:flex;
+  justify-content:space-around;
+  padding:10px 0;
+  box-shadow:var(--shadow);
+}
+
+nav div{
+  text-align:center;
+  font-size:0.9em;
+  color:var(--text-soft);
+  cursor:pointer;
+}
+
+nav .active{
+  color:var(--accent);
+}
+
+/* ================= SCREENS ================= */
+.screen{display:none;}
+.screen.active{display:block;}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div id="backBtn">←</div>
+  <div class="title">Quit Boost</div>
+  <div class="font">
+    <span onclick="setFont(20)">A</span>
+    <span onclick="setFont(22)">A+</span>
+    <span onclick="setFont(24)">A++</span>
+  </div>
+</header>
+
+<!-- ================= MAIN ================= -->
+<main>
+
+<!-- ========== HOME ========== -->
+<section id="home" class="screen active">
+
+  <div class="card">
+    <strong>Tobacco / गुटखा addiction कोई आदत का मामला नहीं है।</strong><br>
+    यह conditioning का मामला है।<br>
+    और conditioning बदली जा सकती है।<br><br>
+    हम दोनों मिलकर इस conditioning को बदलेंगे —<br>
+    और slavery की जगह freedom चुनेंगे।
+  </div>
+
+  <button class="primary" onclick="openScreen('program')">
+    Start / Continue Program
+  </button>
+
+  <!-- FUTURE MODULE IDS (LOCKED) -->
+  <div class="card" id="home-quit-tracker">🗓 Quit Tracker (future)</div>
+  <div class="card" id="home-progress">📊 Progress (future)</div>
+  <div class="card" id="home-vital-tracker">❤️ Vital Tracker (future)</div>
+  <div class="card" id="home-sos">🆘 SOS (future)</div>
+
+</section>
+
+<!-- ========== PROGRAM ========== -->
+<section id="program" class="screen">
+
+  <div class="card">
+    यह 10 दिन का course नहीं है।<br>
+    यह दिमाग को दोबारा train करने की journey है,<br>
+    ताकि Tobacco की ज़रूरत ही खत्म हो जाए।
+  </div>
+
+  <div class="day" onclick="openScreen('day0')">Day 0 — सच समझना</div>
+  <div class="day" onclick="openScreen('day1')">Day 1 — Decision Clarity</div>
+  <div class="day" onclick="openScreen('day2')">Day 2 — Soch ka Jhooth</div>
+  <div class="day" onclick="openScreen('day3')">Day 3 — Pavlov Conditioning</div>
+  <div class="day" onclick="openScreen('day4')">Day 4 — Tobacco Reality</div>
+  <div class="day" onclick="openScreen('day5')">Day 5 — Pattern Loosening</div>
+  <div class="day" onclick="openScreen('day6')">Day 6 — Identity Shift</div>
+  <div class="day" onclick="openScreen('day7')">Day 7 — Deprivation Myth</div>
+  <div class="day" onclick="openScreen('day8')">Day 8 — Quit Day</div>
+  <div class="day" onclick="openScreen('day9')">Day 9 — New Conditioning</div>
+  <div class="day" onclick="openScreen('day10')">Day 10 — Freedom Lock</div>
+
+</section>
+
+<!-- ========== DAY PLACEHOLDERS ========== -->
+<section id="day0" class="screen">
+<!-- ================= DAY 0 CONTENT ================= -->
+
+<div class="card">
+  <h2>Day 0 — सच को देखना</h2>
+  <p><em>Understanding, not fighting</em></p>
+</div>
+
+<div class="card">
+  <p>
+    अगर <strong>Tobacco / गुटखा addiction</strong> सच में सिर्फ़
+    एक आदत होता,
+    तो एक सही फैसला काफ़ी होता।
+    <br><br>
+    लेकिन आपकी ज़िंदगी में ऐसा नहीं हुआ।
+    <br><br>
+    आपने:
+    <br>
+    – कई बार सोचा<br>
+    – कई बार डर महसूस किया<br>
+    – कई बार पक्का निश्चय भी किया
+    <br><br>
+    फिर भी वापसी हुई।
+    <br><br>
+    इसका मतलब साफ़ है:
+    <br><br>
+    <strong>
+      समस्या आपकी कमजोरी नहीं है।<br>
+      समस्या एक सिस्टम है।
+    </strong>
+  </p>
+</div>
+
+<div class="card">
+  <p>
+    यह सिस्टम है — <strong>conditioning</strong>।
+    <br><br>
+    Conditioning का मतलब है:
+    <br>
+    दिमाग को बार-बार यह सिखाया गया कि
+    <br><br>
+    <strong>
+      Tobacco = राहत<br>
+      Tobacco = सहारा<br>
+      Tobacco = normal
+    </strong>
+    <br><br>
+    अब दिमाग इसे सच मान चुका है,
+    चाहे सच हो या नहीं।
+  </p>
+</div>
+
+<div class="card">
+  <h3>Urge और Craving — फर्क समझना ज़रूरी है</h3>
+  <p>
+    ज़्यादातर लोग यहाँ फँसे रहते हैं।
+  </p>
+
+  <p>
+    <strong>Urge (शरीर का signal):</strong><br>
+    – Nicotine level गिरने पर आता है<br>
+    – बेचैनी, खालीपन, restlessness<br>
+    – Temporary होता है<br>
+    – कुछ ही मिनटों में घट सकता है
+    <br><br>
+    Urge कोई खतरा नहीं है।
+    <br>
+    यह शरीर का adjustment signal है।
+  </p>
+
+  <p>
+    <strong>Craving (दिमाग का धोखा):</strong><br>
+    – “अभी चाहिए”<br>
+    – “इसके बिना काम नहीं होगा”<br>
+    – “आज बहुत stress है”
+    <br><br>
+    Craving signal नहीं है।
+    <br>
+    यह पुरानी conditioning की आवाज़ है।
+  </p>
+
+  <p>
+    <strong>
+      Urge शरीर से आता है।<br>
+      Craving दिमाग बनाता है।
+    </strong>
+  </p>
+</div>
+
+<div class="card">
+  <h3>Tobacco असल में क्या करता है</h3>
+  <p>
+    एक uncomfortable सच:
+    <br><br>
+    Tobacco stress कम नहीं करता।<br>
+    Tobacco focus नहीं बढ़ाता।<br>
+    Tobacco relax नहीं करता।
+    <br><br>
+    Tobacco पहले बेचैनी पैदा करता है,
+    फिर उसी बेचैनी को थोड़ी देर के लिए हटाता है।
+    <br><br>
+    दिमाग कहता है —
+    <br>
+    “देखा, राहत मिली”
+    <br><br>
+    यह राहत नहीं है।
+    <br>
+    यह सिर्फ़ <strong>withdrawal का pause</strong> है।
+  </p>
+</div>
+
+<div class="card">
+  <h3>Pavlov Dog & Conditioning</h3>
+  <p>
+    दिमाग logic से नहीं,
+    <strong>association</strong> से सीखता है।
+    <br><br>
+    बार-बार हुआ:
+    <br>
+    Chai + Tobacco<br>
+    Bike + Tobacco<br>
+    Lunch के बाद + Tobacco<br>
+    Stress + Tobacco
+    <br><br>
+    दिमाग ने equation बना ली:
+    <br><br>
+    <strong>
+      Trigger → Tobacco → थोड़ी राहत
+    </strong>
+    <br><br>
+    यह choice नहीं है।
+    <br>
+    यह trained reflex है।
+  </p>
+</div>
+
+<div class="card">
+  <h3>सबसे बड़ा भ्रम</h3>
+  <p>
+    “मेरे बिना काम नहीं होगा”
+    <br><br>
+    अगर यह सच होता:
+    <br>
+    – Non-users काम नहीं कर पाते<br>
+    – Stress manage नहीं होता
+    <br><br>
+    लेकिन सच यह है:
+    <br><br>
+    <strong>
+      Tobacco ज़रूरत नहीं है।<br>
+      यह एक सीखी हुई shortcut है।
+    </strong>
+  </p>
+</div>
+
+<div class="card">
+  <h3>आज आपको क्या नहीं करना है</h3>
+  <p>
+    ❌ Quit करने का दबाव नहीं<br>
+    ❌ Quantity कम करने का लक्ष्य नहीं<br>
+    ❌ Future का डर नहीं
+    <br><br>
+    आज सिर्फ़ समझना है।
+    <br><br>
+    क्योंकि:
+    <br><br>
+    <strong>
+      जब समझ बदलती है,<br>
+      struggle अपने-आप घटती है।
+    </strong>
+  </p>
+</div>
+
+<div class="card">
+  <h3>Mini Reflection</h3>
+  <p>
+    शांति से सोचिए:
+    <br><br>
+    – Tobacco मुझे क्या देता <em>लगता</em> है?<br>
+    – सच में क्या देता है?<br>
+    – कौन-सा trigger सबसे ज़्यादा repeat होता है?
+    <br><br>
+    कोई जवाब सही या गलत नहीं है।
+  </p>
+</div>
+
+<div class="card">
+  <strong>
+    समस्या मैं नहीं हूँ।<br>
+    समस्या एक conditioning है।<br>
+    और conditioning बदली जा सकती है।
+  </strong>
+</div>
+
+<div class="card">
+  <em>
+    आज लड़ाई शुरू नहीं हुई।<br>
+    आज भ्रम टूटना शुरू हुआ।
+  </em>
+</div>
+
+<!-- ================= END DAY 0 ================= -->
+</section>
+<section id="day1" class="screen">
+<!-- ================= DAY 1 CONTENT ================= -->
+
+<div class="card">
+  <h2>Day 1</h2>
+  <h3>Decision Clarity — दिमाग के भीतर जमी सबसे पुरानी ग़लतफ़हमी को तोड़ना</h3>
+</div>
+
+<div class="card">
+  <h4>सबसे पहले यह समझिए कि आज का दिन क्या नहीं है</h4>
+  <p>
+    आज का दिन यह साबित करने का नहीं है कि आप strong हैं।
+    आज का दिन यह साबित करने का नहीं है कि आप discipline वाले इंसान हैं।
+    आज का दिन यह भी नहीं है कि आप आज से कुछ छोड़ने वाले हैं।
+    <br><br>
+    अगर आज भी आपका दिमाग यह समझ रहा है कि
+    “मुझे खुद को संभालना है”,
+    “मुझे खुद को रोकना है”,
+    “मुझे खुद पर control रखना है”,
+    तो decision अभी भी गलत जगह से बन रहा है।
+    <br><br>
+    आज का दिन <strong>control का नहीं, clarity का है</strong>।
+  </p>
+</div>
+
+<div class="card">
+  <h4>दिमाग Tobacco को क्यों पकड़कर बैठा है — यह समझना ज़रूरी है</h4>
+  <p>
+    दिमाग logic से नहीं चलता।
+    दिमाग experience से चलता है।
+  </p>
+
+  <ul>
+    <li>तनाव आया</li>
+    <li>boredom आया</li>
+    <li>routine चला</li>
+    <li>खुशी या दुख आया</li>
+  </ul>
+
+  <p>
+    और उसके साथ Tobacco लिया गया, तो दिमाग ने एक silent conclusion बना लिया:
+    <br><br>
+    <strong>“इस situation में Tobacco useful है”</strong>
+    <br><br>
+    धीरे-धीरे यह conclusion belief बन गया।
+    और belief जब तक intact रहता है,
+    तब तक decision कभी stable नहीं होता।
+  </p>
+
+  <p>
+    यही कारण है कि आप बार-बार सोचते हैं:
+  </p>
+
+  <ul>
+    <li>“मैं छोड़ना चाहता हूँ”</li>
+    <li>लेकिन उसी समय दिमाग कहता है — “पर इससे कुछ तो मिलता है”</li>
+  </ul>
+
+  <p>
+    यह conflict आपकी कमजोरी नहीं है।
+    यह <strong>गलत belief का natural result</strong> है।
+  </p>
+</div>
+
+<div class="card">
+  <h4>Decision क्यों टूटता है — इसकी असली वजह</h4>
+  <p>
+    ज़्यादातर लोग सोचते हैं कि decision इसलिए टूटता है क्योंकि urge strong होता है।
+    यह आधा सच है।
+  </p>
+
+  <p>असल में decision इसलिए टूटता है क्योंकि:</p>
+
+  <ul>
+    <li>decision belief के खिलाफ बनाया गया होता है</li>
+  </ul>
+
+  <p>जब belief कहता है:</p>
+  <ul>
+    <li>“Tobacco मदद करता है”</li>
+  </ul>
+
+  <p>और decision कहता है:</p>
+  <ul>
+    <li>“मुझे इसे छोड़ना है”</li>
+  </ul>
+
+  <p>
+    तो दिमाग दो हिस्सों में बँट जाता है।
+    <br><br>
+    इस बँटाव का नतीजा होता है:
+  </p>
+
+  <ul>
+    <li>थकान</li>
+    <li>irritability</li>
+    <li>frustration</li>
+    <li>और अंत में surrender</li>
+  </ul>
+
+  <p>
+    आज हम decision को belief के खिलाफ नहीं बनाएँगे।
+    आज हम belief को ही बदलेंगे।
+  </p>
+</div>
+
+<div class="card">
+  <h4>CBQ का core insight — बहुत गहराई से समझिए</h4>
+  <p>
+    CBQ यह नहीं कहता कि Tobacco छोड़ना मुश्किल है
+    या Tobacco छोड़ना आसान है।
+  </p>
+
+  <p>
+    CBQ यह कहता है:
+    <br><br>
+    <strong>
+      Tobacco छोड़ने का सवाल ही तभी पैदा होता है
+      जब आप मानते हैं कि Tobacco कुछ देता है।
+    </strong>
+  </p>
+
+  <ul>
+    <li>Tobacco कोई राहत नहीं देता</li>
+    <li>Tobacco कोई solution नहीं है</li>
+    <li>Tobacco एक loop को चलाता है</li>
+  </ul>
+
+  <p>
+    तो छोड़ना effort नहीं रहता,
+    छोड़ना <strong>natural exit</strong> बन जाता है।
+  </p>
+</div>
+
+<div class="card">
+  <h4>अब illusion को तोड़ते हैं — बिना डर, बिना drama</h4>
+
+  <ul>
+    <li>Tobacco लेने से पहले कैसा लगता है?</li>
+    <li>लेने के थोड़ी देर बाद कैसा लगता है?</li>
+    <li>और फिर कुछ समय बाद कैसा लगता है?</li>
+  </ul>
+
+  <p>अगर Tobacco सच में solution होता:</p>
+
+  <ul>
+    <li>तो राहत टिकती</li>
+    <li>तो craving पैदा नहीं होती</li>
+    <li>तो मात्रा बढ़ती नहीं</li>
+  </ul>
+
+  <p>लेकिन reality:</p>
+
+  <ul>
+    <li>थोड़ी देर की शांति</li>
+    <li>फिर वही बेचैनी</li>
+    <li>फिर वही urge</li>
+    <li>फिर वही guilt</li>
+  </ul>
+
+  <p>
+    Tobacco relief नहीं है,
+    बल्कि <strong>relief का illusion</strong> है।
+  </p>
+</div>
+
+<div class="card">
+  <h4>Urge और Craving को और गहराई से समझिए</h4>
+
+  <p>
+    जब body nicotine की कमी महसूस करती है,
+    तो वह signal भेजती है — यह urge है।
+  </p>
+
+  <ul>
+    <li>uncomfortable</li>
+    <li>irritating</li>
+    <li>पर dangerous नहीं</li>
+  </ul>
+
+  <p>Craving दिमाग की कहानी है:</p>
+
+  <ul>
+    <li>“अब नहीं लिया तो कुछ गलत हो जाएगा”</li>
+    <li>“आज बहुत stress है”</li>
+    <li>“एक से क्या फर्क पड़ेगा”</li>
+  </ul>
+
+  <p>
+    ये <strong>पुरानी conditioning की आवाज़</strong> हैं।
+    <br><br>
+    आपको इन्हें रोकना नहीं है।
+    आपको बस पहचानना है।
+    <br><br>
+    पहचान = दूरी<br>
+    दूरी = कमज़ोर conditioning
+  </p>
+</div>
+
+<div class="card">
+  <h4>डर का anatomy — डर कहाँ से आता है</h4>
+
+  <p><strong>1. शरीर से जुड़ा डर</strong></p>
+  <p>“शरीर संभाल नहीं पाएगा”</p>
+  <p>
+    शरीर ने इससे बड़ी चीज़ें संभाली हैं।
+    urge adjustment है, खतरा नहीं।
+  </p>
+
+  <p><strong>2. दिमाग से जुड़ा डर</strong></p>
+  <p>“मैं normal नहीं रहूँगा”</p>
+  <p>
+    दिमाग protest करता है।
+    protest danger नहीं होता।
+  </p>
+
+  <p><strong>3. identity से जुड़ा डर</strong></p>
+  <p>“मैं वही इंसान नहीं रहूँगा”</p>
+  <p>
+    Tobacco आपकी identity नहीं है।
+    वह सिर्फ़ एक layer है, जो हट सकती है।
+  </p>
+
+  <p>
+    डर future का projection है।
+    Reality हमेशा safe होती है।
+  </p>
+</div>
+
+<div class="card">
+  <h4>आज का decision — subtle लेकिन powerful</h4>
+
+  <p>आज decision ऐसा नहीं:</p>
+  <ul>
+    <li>“मैं आज से छोड़ रहा हूँ”</li>
+  </ul>
+
+  <p>आज decision ऐसा है:</p>
+  <ul>
+    <li>“मैं अब इस deception में भाग नहीं ले रहा”</li>
+  </ul>
+
+  <p>
+    यह decision:
+  </p>
+
+  <ul>
+    <li>दिमाग को लड़ाई में नहीं डालता</li>
+    <li>pressure create नहीं करता</li>
+    <li>future से नहीं डराता</li>
+  </ul>
+
+  <p>
+    और इसलिए यह टिकता है।
+  </p>
+</div>
+
+<div class="card">
+  <h4>आज आपको क्या नहीं करना है</h4>
+
+  <ul>
+    <li>urge को दबाना नहीं</li>
+    <li>craving से लड़ना नहीं</li>
+    <li>खुद को distract करना नहीं</li>
+  </ul>
+
+  <p>
+    क्योंकि यह सब पुरानी conditioning को signal देता है:
+    <br><br>
+    “यह चीज़ important है”
+  </p>
+
+  <p>
+    आज सिर्फ़ यह करना है:
+  </p>
+
+  <ul>
+    <li>देखना</li>
+    <li>सुनना</li>
+    <li>पहचानना</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h4>Observation क्यों सबसे शक्तिशाली tool है</h4>
+  <p>
+    जब आप observe करते हैं —
+    बिना react किए,
+    बिना judge किए —
+    तो दिमाग pause करता है।
+    <br><br>
+    Reaction = पुरानी loop को energy<br>
+    Observation = loop को starvation
+  </p>
+</div>
+
+<div class="card">
+  <h4>Identity का बीज</h4>
+  <p>
+    <strong>
+      मैं कमजोर नहीं हूँ।<br>
+      मैं addicted नहीं हूँ।<br>
+      मैं conditioned हूँ।<br>
+      और conditioning reversible है।
+    </strong>
+  </p>
+</div>
+
+<div class="card">
+  <h4>Day 1 का अंतिम सत्य</h4>
+  <p>
+    <strong>
+      जब decision clarity से बनता है,
+      तो उसे संभालने की ज़रूरत नहीं पड़ती।
+    </strong>
+  </p>
+</div>
+
+<!-- ================= END DAY 1 ================= -->
+</section>
+<section id="day2" class="screen">
+<!-- ================= DAY 2 CONTENT ================= -->
+
+<div class="card">
+  <h2>Day 2</h2>
+  <h3>Soch ka Jhooth — Craving कैसे झूठ बोलती है और दिमाग कैसे फँसता है</h3>
+</div>
+
+<div class="card">
+  <p>
+    आज का मक़सद Tobacco छोड़ना नहीं है।
+    <br>
+    आज का मक़सद urge को रोकना भी नहीं है।
+    <br><br>
+    आज का असली मक़सद सिर्फ़ एक है:
+    <br><br>
+    <strong>Craving को “सच” मानना बंद करना।</strong>
+    <br><br>
+    क्योंकि जिस दिन craving की बातें
+    आपको facts नहीं लगेंगी,
+    उसी दिन उसका आधा दम निकल जाएगा।
+  </p>
+</div>
+
+<div class="card">
+  <h4>सबसे ख़तरनाक भ्रम</h4>
+  <p>
+    ज़्यादातर लोग यह मान लेते हैं कि
+    जो आवाज़ दिमाग में चल रही है,
+    वह उनकी अपनी है।
+    <br><br>
+    लेकिन एक uncomfortable सवाल पूछिए:
+  </p>
+  <p><em>
+    “अगर यह आवाज़ सच होती,
+    तो यह हर बार एक जैसी क्यों होती?”
+  </em></p>
+
+  <ul>
+    <li>craving की बातें हमेशा repeat होती हैं</li>
+    <li>शब्द बदलते हैं, मतलब वही रहता है</li>
+    <li>logic नया लगता है, structure पुराना होता है</li>
+  </ul>
+
+  <p>
+    यह coincidence नहीं है।
+    <br>
+    यह <strong>conditioned script</strong> है।
+  </p>
+</div>
+
+<div class="card">
+  <h4>Craving क्या है (deep definition)</h4>
+  <p>
+    Craving कोई signal नहीं है।
+    <br>
+    Craving कोई ज़रूरत नहीं है।
+    <br>
+    Craving कोई warning नहीं है।
+    <br><br>
+    Craving है:
+    <br><br>
+    <strong>
+      दिमाग की बनाई हुई कहानी,
+      जो एक uncomfortable sensation पर चिपका दी जाती है।
+    </strong>
+  </p>
+</div>
+
+<div class="card">
+  <h4>Urge और Craving का sequence</h4>
+  <ol>
+    <li>शरीर में हल्की बेचैनी</li>
+    <li>दिमाग उस बेचैनी को notice करता है</li>
+    <li>दिमाग तुरंत कारण खोजता है</li>
+    <li>पुरानी conditioning activate होती है</li>
+    <li>craving की कहानी शुरू होती है</li>
+  </ol>
+
+  <p>
+    ज़्यादातर लोग step 4–5 में react करते हैं।
+    <br>
+    आज आप step 2–3 तक वापस जा रहे हैं।
+  </p>
+</div>
+
+<div class="card">
+  <h4>Craving के 7 सबसे आम झूठ</h4>
+
+  <p><strong>झूठ #1: “अभी चाहिए”</strong></p>
+  <p>
+    सच:
+  </p>
+  <ul>
+    <li>हर craving temporary होती है</li>
+    <li>“अभी” एक illusion है</li>
+    <li>शरीर को minutes चाहिए, Tobacco नहीं</li>
+  </ul>
+
+  <p><strong>झूठ #2: “आज बहुत stress है”</strong></p>
+  <ul>
+    <li>stress रोज़ आता है</li>
+    <li>Tobacco stress हटाता नहीं, mask करता है</li>
+  </ul>
+
+  <p><strong>झूठ #3: “आज बहुत काम है”</strong></p>
+  <ul>
+    <li>Tobacco focus नहीं देता</li>
+    <li>वह withdrawal noise हटाता है</li>
+  </ul>
+
+  <p><strong>झूठ #4: “एक से क्या फर्क पड़ेगा”</strong></p>
+  <ul>
+    <li>problem एक से नहीं, belief से चलती है</li>
+  </ul>
+
+  <p><strong>झूठ #5: “आज mood ठीक नहीं है”</strong></p>
+  <ul>
+    <li>mood fluctuate करता है</li>
+    <li>Tobacco mood regulate नहीं करता</li>
+  </ul>
+
+  <p><strong>झूठ #6: “आज special situation है”</strong></p>
+  <ul>
+    <li>हर relapse खुद को special बताता है</li>
+    <li>pattern हमेशा same रहता है</li>
+  </ul>
+
+  <p><strong>झूठ #7: “बिना इसके मज़ा नहीं आएगा”</strong></p>
+  <ul>
+    <li>enjoyment Tobacco से पहले भी exist करता था</li>
+    <li>Tobacco baseline गिराता है, मज़ा नहीं बढ़ाता</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h4>Craving इतनी convincing क्यों लगती है</h4>
+  <p>
+    क्योंकि craving:
+  </p>
+  <ul>
+    <li>logical नहीं होती</li>
+    <li>emotional होती है</li>
+    <li>familiar होती है</li>
+  </ul>
+
+  <p>
+    दिमाग familiarity को safety समझ लेता है।
+    <br>
+    इसलिए craving “अपनी” लगती है।
+  </p>
+</div>
+
+<div class="card">
+  <h4>सबसे बड़ा trap: बहस करना</h4>
+  <p>
+    Craving से बहस करना:
+  </p>
+  <ul>
+    <li>engagement है</li>
+    <li>energy देता है</li>
+    <li>craving को मज़बूत करता है</li>
+  </ul>
+
+  <p>
+    आज बहस नहीं करनी है।
+  </p>
+</div>
+
+<div class="card">
+  <h4>नया तरीका: Label करना</h4>
+  <p>
+    जब craving आए,
+    अंदर से कहें:
+  </p>
+
+  <p><strong>
+    “यह craving बोल रही है, सच नहीं।”
+  </strong></p>
+
+  <p>
+    बस label।
+    <br>
+    कोई suppression नहीं।
+    <br>
+    कोई analysis नहीं।
+  </p>
+</div>
+
+<div class="card">
+  <h4>Subconscious re-education</h4>
+  <p>
+    हर बार जब craving आती है
+    और आप react नहीं करते,
+    subconscious सीखता है:
+  </p>
+
+  <p><em>
+    “यह आवाज़ सच नहीं थी,
+    और कुछ बुरा नहीं हुआ।”
+  </em></p>
+
+  <p>
+    यही unlearning है।
+  </p>
+</div>
+
+<div class="card">
+  <h4>Identity Shift — Day 2 Seed</h4>
+  <p>
+    <strong>
+      मेरी craving मेरी नहीं है।
+      <br>
+      यह मेरी पुरानी conditioning की echo है।
+    </strong>
+  </p>
+</div>
+
+<div class="card">
+  <h4>Day 2 का Core Truth</h4>
+  <p>
+    <strong>
+      Craving एक झूठ है
+      जो urge पर चिपकाया गया है।
+      <br>
+      और झूठ पहचान में आते ही कमजोर पड़ जाता है।
+    </strong>
+  </p>
+</div>
+
+<!-- ================= END DAY 2 ================= -->
+</section>
+<section id="day3" class="screen">
+<!-- ================= DAY 3 CONTENT ================= -->
+
+<div class="card">
+  <h2>Day 3</h2>
+  <h3>Pavlov Dog Loop — घंटी, खाना, लार और Gutkha का exact psychological connection</h3>
+</div>
+
+<div class="card">
+  <h4>आज का असली मक़सद</h4>
+  <p>
+    आज का मक़सद Tobacco छोड़ना नहीं है।
+    <br>
+    आज का मक़सद craving रोकना भी नहीं है।
+    <br><br>
+    आज का मक़सद यह समझना है कि:
+    <br><br>
+    <strong>
+      आप Tobacco इसलिए नहीं लेते क्योंकि आप चाहते हैं,
+      बल्कि इसलिए क्योंकि आपका दिमाग trained हो चुका है।
+    </strong>
+    <br><br>
+    और जो train किया गया है,
+    वह <strong>un-train</strong> भी किया जा सकता है।
+  </p>
+</div>
+
+<div class="card">
+  <h4>Pavlov का experiment — बिल्कुल साफ़</h4>
+
+  <p><strong>Step 1 — Natural situation</strong></p>
+  <p>
+    कुत्ते को खाना दिया गया।
+    <br>
+    खाना देखते ही लार आई।
+    <br><br>
+    यहाँ:
+    <br>
+    खाना = असली कारण<br>
+    लार = natural response
+  </p>
+
+  <p><strong>Step 2 — Training</strong></p>
+  <p>
+    हर बार खाना देने से पहले घंटी बजाई गई।
+    <br>
+    यह रोज़-रोज़ हुआ।
+    <br><br>
+    दिमाग ने सीखा:
+    <br>
+    <strong>घंटी + खाना = साथ-साथ</strong>
+  </p>
+
+  <p><strong>Step 3 — Conditioning</strong></p>
+  <p>
+    बाद में सिर्फ़ घंटी बजी।
+    <br>
+    खाना नहीं दिया गया।
+    <br><br>
+    फिर भी लार आ गई।
+    <br><br>
+    मतलब:
+    <br>
+    <strong>घंटी अब signal नहीं, trigger बन चुकी थी।</strong>
+  </p>
+</div>
+
+<div class="card">
+  <h4>Pavlov Dog ↔ Gutkha Mapping</h4>
+  <ul>
+    <li>खाना → Nicotine hit / relief illusion</li>
+    <li>घंटी → Situation / trigger</li>
+    <li>लार → Craving / automatic urge</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h4>Gutkha के साथ वही तीन Steps</h4>
+
+  <p><strong>Step 1 — शुरुआत</strong></p>
+  <p>
+    पहली बार Gutkha लेने पर nicotine मिला।
+    <br>
+    थोड़ी stimulation लगी।
+    <br><br>
+    यहाँ:
+    <br>
+    nicotine = खाना
+  </p>
+
+  <p><strong>Step 2 — Training</strong></p>
+  <p>
+    बार-बार यह sequence हुआ:
+  </p>
+  <ul>
+    <li>सुबह उठे → Gutkha</li>
+    <li>चाय के साथ → Gutkha</li>
+    <li>बाइक चलाते समय → Gutkha</li>
+    <li>lunch के बाद → Gutkha</li>
+    <li>stress आया → Gutkha</li>
+  </ul>
+  <p>
+    दिमाग ने लिखा:
+    <br>
+    <strong>“इस situation में Gutkha useful है।”</strong>
+  </p>
+
+  <p><strong>Step 3 — Pavlov moment</strong></p>
+  <p>
+    अब situation आते ही:
+    <br>
+    Gutkha लिया भी नहीं गया,
+    फिर भी craving शुरू हो गई।
+    <br><br>
+    मतलब:
+    <br>
+    <strong>Situation ही trigger बन चुकी है।</strong>
+  </p>
+</div>
+
+<div class="card">
+  <h4>यह choice नहीं, reflex है</h4>
+  <p>
+    अगर यह choice होती:
+  </p>
+  <ul>
+    <li>तो हर बार सोच-समझकर लेते</li>
+    <li>तो guilt नहीं होता</li>
+    <li>तो regret नहीं होता</li>
+  </ul>
+  <p>
+    Reality:
+  </p>
+  <ul>
+    <li>trigger आया</li>
+    <li>हाथ अपने-आप बढ़ा</li>
+    <li>बाद में सोचना हुआ</li>
+  </ul>
+  <p>
+    <strong>यह conditioned reflex है।</strong>
+  </p>
+</div>
+
+<div class="card">
+  <h4>Loop कैसे मज़बूत होता है</h4>
+  <ol>
+    <li>Trigger</li>
+    <li>हल्की बेचैनी</li>
+    <li>दिमाग याद करता है</li>
+    <li>Craving की आवाज़</li>
+    <li>Gutkha</li>
+    <li>थोड़ी देर relief जैसा</li>
+    <li>दिमाग सीखता है — “काम आया”</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h4>सबसे बड़ा भ्रम</h4>
+  <p>
+    दिमाग मान लेता है:
+    <br>
+    “Gutkha ने राहत दी”
+    <br><br>
+    सच:
+    <br>
+    Gutkha ने problem create की,
+    हटाई नहीं।
+    <br>
+    उसने सिर्फ़ थोड़ी देर pause दिया।
+  </p>
+</div>
+
+<div class="card">
+  <h4>Unlearning कैसे होगी</h4>
+  <p>
+    Pavlov के कुत्ते में:
+    <br>
+    घंटी बजती रही,
+    खाना आना बंद हुआ।
+    <br><br>
+    धीरे-धीरे लार बंद हुई।
+  </p>
+
+  <p>
+    Gutkha में:
+  </p>
+  <ul>
+    <li>Trigger आएगा</li>
+    <li>Gutkha नहीं लिया जाएगा</li>
+    <li>कोई fight नहीं</li>
+    <li>कोई drama नहीं</li>
+  </ul>
+
+  <p>
+    बस पुराना response नहीं दिया जाएगा।
+  </p>
+</div>
+
+<div class="card">
+  <h4>आज का ultra-simple काम</h4>
+  <p>
+    आज बस यह notice करें:
+    <br><br>
+    “यह trigger है…”
+    <br>
+    “यह Pavlov response है…”
+  </p>
+</div>
+
+<div class="card">
+  <h4>आज का anchor sentence</h4>
+  <p>
+    <strong>
+      यह craving मेरी ज़रूरत नहीं है।<br>
+      यह मेरे दिमाग की घंटी है।
+    </strong>
+  </p>
+</div>
+
+<div class="card">
+  <h4>Day 3 का Core Truth</h4>
+  <p>
+    <strong>
+      Gutkha addiction habit नहीं है।
+      <br>
+      यह Pavlov-type conditioning है।
+      <br><br>
+      घंटी (trigger) → craving (लार)
+      <br><br>
+      और जैसे Pavlov की conditioning टूटी,
+      वैसे ही यह भी टूटेगी।
+    </strong>
+  </p>
+</div>
+
+<!-- ================= END DAY 3 ================= -->
+</section>
+<section id="day4" class="screen">
+<section class="day-content day-4">
+
+<h1>📘 DAY 4</h1>
+<h2>🧠 GUTKHA + NICOTINE</h2>
+<h3>Chemicals की असली दुनिया — जो शरीर के अंदर चुपचाप तबाही मचाती है</h3>
+
+<hr/>
+
+<p><strong>पहले एक वाक्य, जिसे दिमाग टालना चाहेगा</strong></p>
+
+<p>गुटखा कोई “गलत आदत” नहीं है।<br/>गुटखा है:</p>
+
+<blockquote>
+<p><strong>
+एक चलता-फिरता chemical attack<br/>
+जो आप रोज़ अपने शरीर पर खुद करवाते हैं।
+</strong></p>
+</blockquote>
+
+<p>
+और सबसे डरावनी बात यह है —<br/>
+शरीर विरोध नहीं करता,<br/>
+वह <strong>सहता रहता है</strong>।
+</p>
+
+<hr/>
+
+<h3>🧪 गुटखा = ज़हरों का सिस्टम (एक-एक परत खोलते हैं)</h3>
+
+<p>गुटखा सिर्फ़ Tobacco नहीं है।<br/>यह कोई एक chemical नहीं है।</p>
+
+<blockquote>
+<p><strong>
+कई ज़हरों का ऐसा मिश्रण<br/>
+जो शरीर की हर सुरक्षा लाइन को तोड़ने के लिए बना है।
+</strong></p>
+</blockquote>
+
+<p>अब एक-एक करके देखें — <strong>बिना डर कम किए</strong>।</p>
+
+<hr/>
+
+<h3>☠️ 1️⃣ NICOTINE — दिमाग को गुलाम बनाने वाला ज़हर</h3>
+
+<p>Nicotine का काम आपको मारना नहीं है।<br/>वह उससे ज़्यादा खतरनाक है।</p>
+
+<ul>
+<li>दिमाग को <strong>dependent</strong> बनाना</li>
+<li>reward system को <strong>hijack</strong> करना</li>
+<li>इंसान को <strong>repeat user</strong> में बदल देना</li>
+</ul>
+
+<p>Nicotine:</p>
+<ul>
+<li>dopamine का spike दिखाती है</li>
+<li>dopamine की <strong>natural baseline नीचे गिरा देती है</strong></li>
+</ul>
+
+<p><strong>Health reality:</strong></p>
+<ul>
+<li>बिना nicotine → दिमाग और नीचे गिरता है</li>
+<li>irritability, बेचैनी, emptiness normal बन जाती है</li>
+<li>decision-making कमजोर</li>
+<li>impulse control टूटता है</li>
+</ul>
+
+<blockquote>
+<p><strong>
+आप ऊपर नहीं जाते,<br/>
+आप बस नीचे गिरने से बचते हैं।
+</strong></p>
+</blockquote>
+
+<hr/>
+
+<h3>☠️ 2️⃣ ARECA NUT (सुपारी) — मुँह का धीमा कसाई</h3>
+
+<p>“Natural” शब्द यहाँ धोखा है।</p>
+
+<ul>
+<li>mouth के fibroblast cells over-activate</li>
+<li>abnormal collagen जमा</li>
+<li>tissue <strong>लकड़ी जैसा सख़्त</strong> होने लगता है</li>
+</ul>
+
+<ul>
+<li><strong>Oral Submucous Fibrosis (OSMF)</strong></li>
+<li>मुँह खुलना बंद</li>
+<li>जीभ हिलाने में दर्द</li>
+<li>खाना = torture</li>
+</ul>
+
+<blockquote>
+<p><strong>
+OSMF irreversible है<br/>
+और cancer की सीधी तैयारी है।
+</strong></p>
+</blockquote>
+
+<hr/>
+
+<h3>☠️ 3️⃣ SLAKED LIME (चूना) — ज़हर को तेज़ करने वाला हथियार</h3>
+
+<p>चूना खुद main killer नहीं है।<br/>वह <strong>gate-opener</strong> है।</p>
+
+<ul>
+<li>mouth की protective layer जलाना</li>
+<li>pH बढ़ाकर nicotine absorption तेज़ करना</li>
+<li>microscopic burns</li>
+<li>chronic inflammation</li>
+<li>mutations के लिए perfect environment</li>
+</ul>
+
+<blockquote>
+<p><strong>
+चूना दरवाज़ा खोलता है,<br/>
+ज़हर दौड़ता है।
+</strong></p>
+</blockquote>
+
+<hr/>
+
+<h3>☠️ 4️⃣ TSNAs — Cancer बनाने वाली फैक्ट्री</h3>
+
+<ul>
+<li>DNA strands तोड़ना</li>
+<li>cell division बिगाड़ना</li>
+<li>गलत cells की mass-production</li>
+</ul>
+
+<ul>
+<li>mouth cancer</li>
+<li>throat cancer</li>
+<li>esophagus cancer</li>
+<li>pancreas cancer</li>
+</ul>
+
+<blockquote>
+<p><strong>
+Cancer अचानक नहीं आता।<br/>
+यह रोज़ की छोटी doses से बनता है।
+</strong></p>
+</blockquote>
+
+<hr/>
+
+<h3>☠️ 5️⃣ HEAVY METALS — जो शरीर कभी बाहर नहीं निकालता</h3>
+
+<p>Lead • Cadmium • Arsenic</p>
+
+<ul>
+<li>body tissues में जमा</li>
+<li>enzymes poison</li>
+<li>mitochondria damage</li>
+<li>kidney failure (slow)</li>
+<li>liver toxicity</li>
+<li>nerve damage</li>
+<li>memory loss</li>
+</ul>
+
+<blockquote>
+<p><strong>
+ये बाहर नहीं जाते।<br/>
+ये बस जमा होते जाते हैं।
+</strong></p>
+</blockquote>
+
+<hr/>
+
+<h3>🌱 NICOTINE की असली ORIGIN — यह इंसान के लिए बनी ही नहीं थी</h3>
+
+<p>
+Nicotine एक <strong>plant-defence poison</strong> है।<br/>
+इसका sole purpose है <strong>nervous system को disturb करना</strong>।
+</p>
+
+<p>
+इंसान ने उसी poison को<br/>
+अपने brain के सबसे sensitive हिस्से पर<br/>
+रोज़ लगाना शुरू कर दिया।
+</p>
+
+<hr/>
+
+<h3>👄 Nicotine शरीर में कैसे ENTER करती है (Gutkha)</h3>
+
+<ul>
+<li>mouth की पतली lining</li>
+<li>बहुत ज़्यादा blood vessels</li>
+<li>चूना pH बढ़ाता है</li>
+<li>nicotine unionized बनती है</li>
+<li>cells के अंदर आसानी से घुसती है</li>
+</ul>
+
+<p>
+10–20 सेकंड में:<br/>
+blood → brain<br/>
+Blood–Brain Barrier भी fail
+</p>
+
+<blockquote>
+<p><strong>
+सोचने से पहले<br/>
+chemistry जीत जाती है।
+</strong></p>
+</blockquote>
+
+<hr/>
+
+<h3>🧠 BRAIN BIOLOGY — जहाँ addiction fix हो जाती है</h3>
+
+<p>
+Nicotine brain में जाकर जुड़ती है<br/>
+<strong>Nicotinic Acetylcholine Receptors (nAChRs)</strong> से।
+</p>
+
+<p>
+Brain सीखता है:<br/>
+<strong>“यह substance survival के लिए important है।”</strong>
+</p>
+
+<hr/>
+
+<h3>🧠 Dopamine का असली खेल</h3>
+
+<p>
+Dopamine खुशी नहीं है।<br/>
+यह <strong>“इसे दोहराओ” signal</strong> है।
+</p>
+
+<hr/>
+
+<h3>📉 Dopamine BASELINE COLLAPSE</h3>
+
+<ul>
+<li>dopamine receptors कम होते हैं</li>
+<li>sensitivity गिरती है</li>
+<li>natural pleasure काम करना बंद करता है</li>
+</ul>
+
+<p>
+अब problem यह नहीं रहती कि nicotine अच्छा क्यों लगता है,<br/>
+problem यह हो जाती है कि<br/>
+<strong>nicotine के बिना कुछ भी ठीक नहीं लगता।</strong>
+</p>
+
+<hr/>
+
+<h3>🧠 Nicotine Addiction का सबसे confusing सच</h3>
+<p><strong>Receptors बढ़ते हैं या घटते हैं? — पूरा सच</strong></p>
+
+<p>
+अक्सर लोग एक सवाल पर अटक जाते हैं:
+</p>
+
+<blockquote>
+<p>
+“अगर addiction है तो receptors कम होने चाहिए,  
+फिर nicotine addiction में receptors बढ़ते क्यों हैं?”
+</p>
+</blockquote>
+
+<p>
+सच यह है कि nicotine addiction में  
+<strong>दो अलग-अलग receptors के साथ  
+दो उलटे बदलाव</strong> होते हैं।
+</p>
+
+<hr/>
+
+<p><strong>1️⃣ Nicotinic Acetylcholine Receptors (nAChRs) — बढ़ते हैं</strong></p>
+
+<p>
+ये वही receptors हैं जिनसे nicotine directly जुड़ती है।
+</p>
+
+<p>
+जब nicotine बार-बार brain में जाती है:
+</p>
+
+<ul>
+<li>ये receptors बार-बार activate होते हैं</li>
+<li>थोड़ी देर में desensitize हो जाते हैं</li>
+<li>मौजूद रहते हैं, लेकिन ठीक से respond नहीं करते</li>
+</ul>
+
+<p>
+Brain इसे signal loss समझता है और compensate करने के लिए:
+</p>
+
+<ul>
+<li>नए nicotinic receptors बना देता है</li>
+<li>यानि receptors की संख्या बढ़ा देता है</li>
+</ul>
+
+<p>
+इसे कहते हैं <strong>up-regulation</strong>।
+</p>
+
+<p><strong>
+इसलिए nicotine छोड़ते ही brain को लगता है  
+जैसे कुछ बहुत ज़रूरी missing है।
+</strong></p>
+
+<hr/>
+
+<p><strong>2️⃣ Dopamine Receptors (खासतौर पर D2) — कम हो जाते हैं</strong></p>
+
+<p>
+Nicotine बार-बार VTA → Nucleus Accumbens pathway को stimulate करती है  
+और unnatural dopamine spikes देती है।
+</p>
+
+<p>
+Brain overdose से बचने के लिए:
+</p>
+
+<ul>
+<li>dopamine receptors की संख्या घटा देता है</li>
+<li>उनकी sensitivity कम कर देता है</li>
+</ul>
+
+<p>
+इसे कहते हैं <strong>down-regulation</strong>।
+</p>
+
+<p><strong>
+अब problem यह नहीं रहती कि nicotine अच्छा क्यों लगता है,  
+problem यह हो जाती है कि  
+nicotine के बिना कुछ भी ठीक नहीं लगता।
+</strong></p>
+
+<hr/>
+
+<p><strong>🔄 असली trap (दोनों को साथ जोड़िए)</strong></p>
+
+<p>
+Nicotine addiction में brain ऐसी हालत में फँस जाता है:
+</p>
+
+<ul>
+<li>Nicotine receptors ↑ (ज़्यादा)</li>
+<li>Dopamine receptors ↓ (कम)</li>
+</ul>
+
+<p>
+मतलब:
+</p>
+
+<ul>
+<li>brain nicotine को ज़्यादा strongly माँगता है</li>
+<li>लेकिन खुशी महसूस करने की capacity कम होती जाती है</li>
+</ul>
+
+<p><strong>
+इसलिए user ऊपर नहीं जाता,  
+सिर्फ़ नीचे गिरने से बचता रहता है।
+</strong></p>
+
+<blockquote>
+<p><strong>
+Nicotine addiction में receptors का खेल उल्टा चलता है —  
+nicotine receptors बढ़ते हैं ताकि ज़रूरत बनी रहे,  
+dopamine receptors घटते हैं ताकि खुशी मर जाए।
+</strong></p>
+</blockquote>
+
+<h3>🧠 TOLERANCE — असल में होता क्या है</h3>
+
+<p>
+Tolerance का मतलब यह नहीं है कि nicotine “कम काम करने लगी”।
+</p>
+
+<p>
+Tolerance का मतलब यह है कि:
+</p>
+
+<ul>
+<li>दिमाग बार-बार के nicotine attack से खुद को बचाने के लिए बदल जाता है</li>
+<li>dopamine receptors की संख्या कम कर देता है</li>
+<li>उनकी sensitivity घटा देता है</li>
+<li>और normal level को ही नीचे shift कर देता है</li>
+</ul>
+
+<p>
+इसका नतीजा यह होता है कि:
+</p>
+
+<ul>
+<li>पहले जितनी मात्रा अब वैसा effect नहीं देती</li>
+<li>बिना nicotine दिमाग असहज और असंतुलित रहता है</li>
+<li>nicotine लेना अब pleasure नहीं, adjustment बन जाता है</li>
+</ul>
+
+<hr/>
+
+<h3>🧠 Tolerence का सबसे डरावना मतलब</h3>
+
+<p>अब nicotine:</p>
+<ul>
+<li>खुशी नहीं देती</li>
+<li>सिर्फ़ withdrawal से बचाती है</li>
+</ul>
+
+<p>Brain झूठ बोलता है:</p>
+<blockquote><p><strong>“इससे ठीक लग रहा है”</strong></p></blockquote>
+
+<p>जबकि सच:</p>
+<blockquote>
+<p><strong>
+ठीक नहीं —<br/>
+बस कम खराब लग रहा है।
+</strong></p>
+</blockquote>
+
+<hr/>
+
+<h3>⚖️ सबसे कड़वी सच्चाई (guilt point)</h3>
+
+<p>
+आप मज़े के लिए नहीं लेते थे।<br/>
+आप लेते थे क्योंकि:
+</p>
+
+<blockquote>
+<p><strong>आपका brain normal रह ही नहीं गया था।</strong></p>
+</blockquote>
+
+<p>
+यह choice नहीं थी।<br/>
+यह <strong>chemistry का दबाव</strong> था।
+</p>
+
+<hr/>
+
+<h3>🔒 DAY 4 — FINAL CORE TRUTH</h3>
+
+<blockquote>
+<p><strong>
+गुटखा addiction कोई आदत नहीं।<br/>
+यह रोज़ का chemical attack है<br/>
+जहाँ शरीर चुपचाप सहता रहता है<br/>
+और दिमाग उसे “normal” कहकर accept करता रहता है।
+</strong></p>
+</blockquote>
+
+</section>
+</section>
+<section id="day5" class="screen">
+<!-- ================================================= -->
+<!-- DAY 5 — PATTERN LOOSENING                          -->
+<!-- FINAL | LOCKED | BASIC-EMOJI SAFE | WORD-BY-WORD  -->
+<!-- PASTE ONLY | UN-CUT | WEBVIEW FRIENDLY            -->
+<!-- ================================================= -->
+
+<section class="day-content day-5">
+
+<h1>DAY 5 — PATTERN LOOSENING</h1>
+<h3>🔓 “आज addiction टूटती नहीं है — आज उसका pattern ढीला पड़ता है”</h3>
+
+<hr/>
+
+<h2>⭐ 1) Day 5 क्यों सबसे गलत समझा जाने वाला दिन है</h2>
+<p>
+अधिकतर relapse Day 5–6 पर होता है।  
+कारण craving नहीं होता, कारण होता है <b>गलत समझ</b>।
+</p>
+<p>लोग सोचते हैं:</p>
+<ul>
+<li>• अब तक craving क्यों है</li>
+<li>• अब तक ठीक क्यों नहीं लग रहा</li>
+<li>• शायद मुझसे नहीं होगा</li>
+</ul>
+<p><b>Day 5 struggle का नहीं, structure टूटने का दिन है</b></p>
+<p>
+आज addiction बोलती है,  
+पर उसका आदेश काम नहीं करता।
+</p>
+
+<hr/>
+
+<h2>🧠 2) Addiction असल में होती क्या है</h2>
+<p>
+Addiction कोई पदार्थ नहीं है।  
+Addiction कोई भावना नहीं है।
+</p>
+<p><b>Addiction एक automatic pattern है।</b></p>
+
+<pre>
+trigger
+→ automatic thought
+→ शरीर की तैयारी
+→ बिना सोचे response
+→ थोड़ी देर की राहत
+→ वही loop दोबारा
+</pre>
+
+<p>
+जब यह loop तेज़ चलता है,  
+बिना gap के चलता है,  
+बिना choice के चलता है —  
+तभी addiction ज़िंदा रहती है।
+</p>
+
+<hr/>
+
+<h2>⚠️ 3) Addiction strength से नहीं, automatic से चलती है</h2>
+<p><b>“Addiction बहुत strong है”</b></p>
+<p>
+Addiction strong नहीं होती,  
+वह <b>automatic</b> होती है।
+</p>
+<p>
+जहाँ सोच आई  
+और शरीर ने पूछा भी नहीं —  
+वहीं addiction active होती है।
+</p>
+
+<hr/>
+
+<h2>🧩 4) Day 1–4 में क्या हो चुका है</h2>
+<ul>
+<li>✓ nicotine शरीर से निकल चुका</li>
+<li>✓ receptors confused हो चुके</li>
+<li>✓ dopamine expectation disturb हो चुकी</li>
+<li>✓ withdrawal का तेज़ phase निकल चुका</li>
+</ul>
+<p><b>अब जो बचा है: पुराना pattern</b></p>
+
+<hr/>
+
+<h2>🔎 5) Day 5 पर pattern में पहली दरार</h2>
+<ul>
+<li>• trigger आता है</li>
+<li>• वही पुरानी सोच आती है</li>
+<li>• शरीर तुरंत obey नहीं करता</li>
+</ul>
+<p><b>रुकना</b></p>
+<p>
+यह रुकना छोटा लगता है,  
+पर यही addiction का backbone crack है।
+</p>
+
+<hr/>
+
+<h2>🔓 6) Pattern Loosening क्या है</h2>
+<p>
+<b>Pattern Loosening मतलब:</b>  
+trigger के बाद response automatic न रहना
+</p>
+<p>
+Soch आना normal है।  
+Craving आना normal है।
+</p>
+<p>
+पर बिना सोचे response न होना  
+= pattern ढीला पड़ना
+</p>
+
+<hr/>
+
+<h2>📌 PATTERN LOOSENING</h2>
+
+<h3>🧱 A) Pattern loosening क्यों addiction का असली टूटना है</h3>
+<p>
+Addiction कभी भी एक दिन में खत्म नहीं होती।  
+वह एक दिन में ढीली पड़ती है।
+</p>
+<p>
+Addiction craving से नहीं,  
+<b>pattern की certainty</b> से चलती है।
+</p>
+<p>
+Day 5 पर यही certainty टूटती है।
+</p>
+
+<h3>🔥 B) Pattern का सबसे खतरनाक हिस्सा</h3>
+<p><b>automatic response</b></p>
+<p>
+Trigger आया,  
+दिमाग ने पूछा भी नहीं,  
+शरीर ने खुद काम कर दिया —  
+यही addiction का दिल है।
+</p>
+<p>
+Day 5 पर यही दिल हिचकिचाने लगता है।
+</p>
+
+<h3>⏳ C) Pattern loosening का पहला संकेत</h3>
+<p>
+पहला संकेत यह नहीं कि craving चली गई।
+</p>
+<p><b>पहला संकेत है: “अब तुरंत नहीं हुआ”</b></p>
+<p>
+2–10 सेकंड का delay addiction के लिए ज़हर है।
+</p>
+
+<h3>🔄 D) Brain के अंदर exact क्या ढीला पड़ता है</h3>
+<p>
+पहले: trigger → response (सीधा)
+</p>
+<p>
+अब: trigger → hesitation → delay → response
+</p>
+<p>
+Smooth flow टूटता है, addiction गिरती है।
+</p>
+
+<h3>😵 E) Pattern loosening के समय बेचैनी क्यों बढ़ती है</h3>
+<p>
+पुराना system टूट रहा है,  
+नया system बना नहीं है।
+</p>
+<p>
+यह phase escape का नहीं,  
+<b>बर्दाश्त</b> करने का है।
+</p>
+
+<h3>❓ F) सबसे बड़ा भ्रम</h3>
+<p>
+“अगर addiction ढीली पड़ रही है  
+तो अच्छा क्यों नहीं लग रहा?”
+</p>
+<p>
+Pattern टूटना और खुशी आना अलग process हैं।
+</p>
+
+<h3>🛑 G) सबसे powerful rule</h3>
+<p>
+जितना कम आप कुछ करेंगे,  
+उतना ज़्यादा pattern गिरेगा।
+</p>
+<p>
+Attention = खाना  
+Starvation = इलाज
+</p>
+
+<h3>🧘 H) Control बनाम Pattern Loosening</h3>
+<p>
+Control: “मैं रोक रहा हूँ”
+</p>
+<p>
+Pattern Loosening: “मैं react नहीं कर रहा”
+</p>
+<p>
+Addiction control से नहीं,  
+<b>उपेक्षा</b> से मरती है।
+</p>
+
+<h3>🔍 I) Pattern loosening का सबसे बड़ा silent proof</h3>
+<p>अगर आज आप महसूस करते हैं:</p>
+<ul>
+<li>• कुछ miss हो रहा है</li>
+<li>• खाली-खाली सा है</li>
+</ul>
+<p>
+तो समझ लीजिए:  
+<b>pattern को उसका रोज़ का खाना नहीं मिला</b>
+</p>
+
+<h3>🔁 J) Pattern loosening का irreversible point</h3>
+<p>
+Trigger आया, पर कुछ नहीं हुआ —  
+यह सीख undo नहीं होती।
+</p>
+<p>
+हर repeat:  
+pattern और ढीला, addiction और कमजोर
+</p>
+
+<p><b>
+“मैंने craving को नहीं रोका,  
+मैंने बस response नहीं दिया —  
+और यहीं से addiction के pattern का अंत शुरू हुआ।”
+</b></p>
+
+<hr/>
+
+<h2>🚫 7) Day 5 पर fight क्यों मना है</h2>
+<p>
+Fight = attention  
+Attention = energy  
+Energy = pattern का खाना
+</p>
+<p><b>No fight. No force. No control.</b></p>
+
+<hr/>
+
+<h2>⏱️ 8) Delay क्यों सबसे घातक हथियार है</h2>
+<p>
+Addiction को चाहिए तुरंत response।
+</p>
+<p>
+Delay = loop की starvation
+</p>
+
+<hr/>
+
+<h2>✅ 9) Day 5 पर आपका सही रोल</h2>
+<ul>
+<li>• observe करना</li>
+<li>• delay देना</li>
+<li>• response न देना</li>
+</ul>
+
+<hr/>
+
+<h2>🔐 DAY 5 FINAL LOCK LINE</h2>
+<p><b>
+“आज trigger आया,  
+पर मैंने response नहीं दिया —  
+इसी खामोशी में addiction का pattern ढीला पड़ गया।”
+</b></p>
+
+</section>
+</section>
+<section id="day6" class="screen">
+<!-- ================================================= -->
+<!-- DAY 6 — IDENTITY SHIFT                            -->
+<!-- FINAL | LOCKED | WORD-TO-WORD SAME                -->
+<!-- PASTE ONLY | UN-CUT | APP READY                   -->
+<!-- ================================================= -->
+
+<section class="day-content day-6">
+
+<h1>DAY 6 — IDENTITY SHIFT</h1>
+<h3>“I am non-tobacco user now”</h3>
+<p><i>(यह motivation नहीं है — यह नई पहचान की स्थिति है)</i></p>
+
+<hr/>
+
+<h2>1️⃣ Day 6 का असली उद्देश्य</h2>
+<p>
+Day 1–5 तक:
+</p>
+<ul>
+<li>body से nicotine निकला</li>
+<li>brain का automatic pattern ढीला पड़ा</li>
+<li>response रोका गया</li>
+</ul>
+<p>
+Day 6 पर recovery का level बदलता है।
+</p>
+<p>
+अब सवाल यह नहीं है:
+</p>
+<p><b>“मैं tobacco छोड़ पाऊँगा या नहीं?”</b></p>
+<p>
+अब सवाल यह है:
+</p>
+<p><b>“मैं हूँ कौन?”</b></p>
+<p>
+Addiction की जड़ यहीं रहती है।
+</p>
+
+<hr/>
+
+<h2>2️⃣ Identity क्या होती है</h2>
+<p>
+Identity कोई label नहीं है।  
+Identity कोई statement नहीं है।
+</p>
+<p><b>
+Identity = brain की वह default belief  
+जिस पर brain सवाल ही नहीं करता
+</b></p>
+<p>
+उदाहरण:
+</p>
+<ul>
+<li>मैं चाय पीता हूँ</li>
+<li>मैं bike चलाता हूँ</li>
+</ul>
+<p>
+इन पर effort नहीं लगता,  
+क्योंकि ये identity हैं।
+</p>
+<p>
+Addiction भी इसी तरह बनती है:
+</p>
+<p><b>“मैं tobacco user हूँ”</b></p>
+<p>
+Day 6 पर यही belief टूटती है।
+</p>
+
+<hr/>
+
+<h2>3️⃣ “I am non-tobacco user now” क्यों core sentence है</h2>
+<p>
+यह sentence:
+</p>
+<ul>
+<li>affirmation नहीं है</li>
+<li>motivation नहीं है</li>
+<li>positive thinking नहीं है</li>
+</ul>
+<p>
+यह <b>position marker</b> है।
+</p>
+<p>
+मतलब:
+</p>
+<p><b>“मैं किस category का इंसान हूँ”</b></p>
+<p>
+Category बदलते ही:
+</p>
+<ul>
+<li>behavior अपने-आप बदलता है</li>
+<li>control की ज़रूरत नहीं पड़ती</li>
+</ul>
+
+<hr/>
+
+<h2>4️⃣ Addiction identity कैसे बनती है</h2>
+<p>
+Addiction अचानक नहीं बनती।
+</p>
+<p>
+Process:
+</p>
+<ol>
+<li>Repeated use</li>
+<li>Repeated situation</li>
+<li>Repeated response</li>
+</ol>
+<p>
+Brain shortcut बनाता है:
+</p>
+<pre>
+मैं = जो यह करता है
+</pre>
+<p>
+फिर:
+</p>
+<ul>
+<li>tobacco = action नहीं</li>
+<li>tobacco = self-definition</li>
+</ul>
+<p>
+यहीं addiction deepest level पर जाती है।
+</p>
+
+<hr/>
+
+<h2>5️⃣ Day 5 से Day 6 का critical bridge</h2>
+<p>
+Day 5 पर:
+</p>
+<ul>
+<li>trigger आया</li>
+<li>आपने react नहीं किया</li>
+</ul>
+<p>
+Brain ने silently note किया:
+</p>
+<p><b>“यह expected behavior नहीं था”</b></p>
+<p>
+Day 6 पर brain पूछता है:
+</p>
+<p><b>“अगर यह react नहीं करता, तो यह कौन है?”</b></p>
+<p>
+यहीं identity shift शुरू होती है।
+</p>
+
+<hr/>
+
+<h2>🧠 IDENTITY SHIFT कैसे होती है (ULTRA DEEP MECHANISM)</h2>
+
+<h3>1️⃣ Identity shift सोच बदलने से नहीं होती</h3>
+<p>
+Identity shift:
+</p>
+<ul>
+<li>affirmation से नहीं</li>
+<li>motivation से नहीं</li>
+<li>खुद को समझाने से नहीं</li>
+</ul>
+<p>
+Identity shift होती है:
+</p>
+<p><b>brain की prediction बदलने से</b></p>
+<p>
+Brain देखता है:
+</p>
+<p><b>“यह इंसान बार-बार क्या करता है?”</b></p>
+
+<h3>2️⃣ Brain identity कैसे तय करता है</h3>
+<p>
+Brain का rule:
+</p>
+<p><b>“जो behavior repeat होता है, वही identity है”</b></p>
+<ul>
+<li>trigger पर react → user</li>
+<li>trigger पर react नहीं → non-user</li>
+</ul>
+<p>
+Identity label नहीं,  
+identity <b>prediction</b> है।
+</p>
+
+<h3>3️⃣ Identity shift की शुरुआत कहाँ से होती है</h3>
+<p>
+Identity shift शुरू होती है:
+</p>
+<ul>
+<li>thought से नहीं</li>
+<li>action से भी नहीं</li>
+</ul>
+<p>
+बल्कि:
+</p>
+<p><b>non-action से</b></p>
+<pre>
+Trigger आया
+↓
+पुराना answer expect हुआ
+↓
+पर answer नहीं मिला
+</pre>
+
+<h3>4️⃣ Day 5 का non-reaction, Day 6 की identity बनाता है</h3>
+<p>
+Day 5:
+</p>
+<ul>
+<li>craving आई</li>
+<li>response नहीं दिया</li>
+</ul>
+<p>
+Day 6:
+</p>
+<p>
+Brain पूछता है:
+</p>
+<p><b>“अगर यह react नहीं करता, तो यह किस type का इंसान है?”</b></p>
+<p>
+Identity wobble यहीं होती है।
+</p>
+
+<h3>5️⃣ Identity shift step-by-step build होती है</h3>
+<p><b>Step 1 — Expectation break</b><br/>
+Trigger आया, response नहीं
+</p>
+<p><b>Step 2 — Prediction update</b><br/>
+“शायद यह user नहीं है”
+</p>
+<p><b>Step 3 — Internal tagging</b><br/>
+“Non-tobacco user?”
+</p>
+<p><b>Step 4 — Repetition confirmation</b><br/>
+हर non-reaction = एक proof
+</p>
+<p><b>Step 5 — Default identity</b><br/>
+Brain सवाल पूछना बंद करता है
+</p>
+<p>
+यह पूरी process <b>silent</b> होती है।
+</p>
+
+<h3>6️⃣ Identity shift क्यों feel नहीं होती</h3>
+<p>
+क्योंकि यह:
+</p>
+<ul>
+<li>emotional event नहीं</li>
+<li>victory moment नहीं</li>
+</ul>
+<p>
+यह <b>background update</b> है।
+</p>
+
+<h3>7️⃣ Identity shift में language की भूमिका</h3>
+<p>
+Brain शब्द नहीं,  
+<b>position</b> समझता है।
+</p>
+<ul>
+<li>“मैं struggle कर रहा हूँ” → old identity</li>
+<li>“I am non-tobacco user now” → new identity</li>
+</ul>
+<p>
+यह spell नहीं है,  
+यह <b>position marker</b> है।
+</p>
+
+<h3>8️⃣ Identity shift और craving का रिश्ता</h3>
+<p>
+पुरानी identity:
+</p>
+<p><b>craving = “मेरी इच्छा”</b></p>
+<p>
+नई identity:
+</p>
+<p><b>craving = “पुरानी system noise”</b></p>
+<p>
+आप सोचते हैं:
+</p>
+<p><b>“यह मेरी आवाज़ नहीं है”</b></p>
+
+<h3>9️⃣ Identity shift की सबसे बड़ी रुकावट</h3>
+<p>
+खुद को बार-बार कहना:
+</p>
+<p><b>“मैं recovering addict हूँ”</b></p>
+<p>
+यह addiction को center में रखता है।
+</p>
+<p>
+Day 6 का सही label:
+</p>
+<p><b>Non-tobacco user</b></p>
+
+<hr/>
+
+<h2>6️⃣ New identity का mindset कैसा होता है</h2>
+<p>
+पुराना mindset:
+</p>
+<ul>
+<li>मुझे संभलना पड़ेगा</li>
+<li>आज मुश्किल है</li>
+</ul>
+<p>
+नया mindset:
+</p>
+<ul>
+<li>यह मेरा काम नहीं</li>
+<li>यह irrelevant है</li>
+</ul>
+<p>
+Difference effort का नहीं,  
+<b>relevance</b> का है।
+</p>
+
+<hr/>
+
+<h2>7️⃣ Control mindset vs Identity mindset</h2>
+<p><b>Control mindset</b></p>
+<ul>
+<li>effort</li>
+<li>pressure</li>
+<li>थकान</li>
+</ul>
+<p><b>Identity mindset</b></p>
+<ul>
+<li>neutrality</li>
+<li>silence</li>
+<li>normalcy</li>
+</ul>
+<p>
+Addiction control से नहीं जाती,  
+वह <b>irrelevance</b> से जाती है।
+</p>
+
+<hr/>
+
+<h2>8️⃣ Day 6 पर boredom क्यों आता है</h2>
+<p>
+क्योंकि:
+</p>
+<ul>
+<li>पुरानी identity जा रही है</li>
+<li>नई identity अभी exciting नहीं</li>
+</ul>
+<p>
+यह boredom loss नहीं,  
+यह <b>identity reset space</b> है।
+</p>
+
+<hr/>
+
+<h2>9️⃣ Non-tobacco user कैसे जीता है</h2>
+<p>
+Non-tobacco user:
+</p>
+<ul>
+<li>fight नहीं करता</li>
+<li>motivate नहीं करता</li>
+<li>खुद को test नहीं करता</li>
+</ul>
+<p>
+वह बस:
+</p>
+<p><b>normal रहता है</b></p>
+
+<hr/>
+
+<h2>DAY 6 FINAL LOCK LINE</h2>
+<p><b>
+I am non-tobacco user now.  
+मैं fight नहीं कर रहा,  
+मैं control नहीं कर रहा —  
+मैं बस वही इंसान हूँ  
+जो यह करता ही नहीं।
+</b></p>
+
+</section>
+</section>
+<section id="day7" class="screen">
+<!-- ================================================= -->
+<!-- DAY 7 — DEPRIVATION MYTH                          -->
+<!-- FINAL | MASTER | ZERO-COMPROMISE BUILD            -->
+<!-- IRREVERSIBLY LOCKED | WORD-TO-WORD DEPTH          -->
+<!-- PASTE ONLY | NOTHING CUT | NOTHING COMPRESSED     -->
+<!-- ================================================= -->
+
+<section class="day-content day-7">
+
+<h1>DAY 7 — DEPRIVATION MYTH</h1>
+<h3>“आपने कुछ छोड़ा नहीं है — आपको एक भ्रम से आज़ाद किया गया है”</h3>
+
+<hr/>
+
+<h2>1️⃣ Day 7 का core truth</h2>
+<p>
+Day 6 तक:
+</p>
+<ul>
+<li>आपकी <b>identity shift</b> शुरू हो चुकी है</li>
+<li>“I am non-tobacco user now” अंदर settle होने लगा है</li>
+</ul>
+<p>
+Day 7 पर addiction आख़िरी psychological चाल चलता है।
+</p>
+<p><b>वह बोलता है:</b></p>
+<p><b>“तुमने कुछ खो दिया”</b></p>
+<p>
+यही <b>Deprivation Myth</b> है।
+</p>
+<p>
+अगर यह myth साफ़ नहीं हुआ,<br/>
+तो brain पीछे देखता रहता है,<br/>
+comparison करता है,<br/>
+और relapse का रास्ता खुला रहता है।
+</p>
+
+<hr/>
+
+<h2>2️⃣ Deprivation Myth क्या है (core definition)</h2>
+<p><b>
+Deprivation Myth = यह belief कि:
+</b></p>
+<p><b>
+“Gutkha / tobacco छोड़ने से मेरी ज़िंदगी से कुछ अच्छा चला गया”
+</b></p>
+<p>
+यह belief fact नहीं है,<br/>
+लेकिन brain को यह <b>fact जैसा feel</b> होती है।
+</p>
+<p>
+Addiction इसी illusion पर टिकी रहती है।
+</p>
+
+<hr/>
+
+<h2>3️⃣ Allen Carr का root insight</h2>
+<p><b>
+Tobacco कभी कुछ देता ही नहीं,<br/>
+वह सिर्फ वही हटाता है<br/>
+जो उसने खुद पैदा किया होता है
+</b></p>
+<p>
+मतलब:
+</p>
+<ul>
+<li>पहले बेचैनी पैदा करता है</li>
+<li>फिर बेचैनी हटाकर बोलता है — “देखो, मैंने राहत दी”</li>
+</ul>
+<p>
+यह pleasure नहीं है।<br/>
+यह एक <b>problem–solution trap</b> है।
+</p>
+
+<hr/>
+
+<h2>4️⃣ Pleasure बनाम Relief (illusion exposed)</h2>
+
+<p><b>Pleasure:</b></p>
+<ul>
+<li>बिना pain के आता है</li>
+<li>naturally आता है</li>
+<li>किसी problem को पैदा नहीं करता</li>
+</ul>
+
+<p><b>Relief:</b></p>
+<ul>
+<li>पहले pain चाहिए</li>
+<li>pain हटे तो “अच्छा” लगता है</li>
+<li>addiction इसी पर जीती है</li>
+</ul>
+
+<p>
+<b>Gutkha pleasure नहीं देता</b><br/>
+वह pain पैदा करके relief बेचता है।
+</p>
+
+<hr/>
+
+<h2>5️⃣ CBT का मूल stand (foundation)</h2>
+<p><b>
+Problem situation नहीं होती,<br/>
+problem situation पर बनी सोच होती है
+</b></p>
+<p>
+Gutkha छोड़ना problem नहीं है।<br/>
+Problem यह सोच है कि “gutkha छोड़ने से कुछ चला गया”।
+</p>
+<p>
+CBT substance को target नहीं करती,<br/>
+CBT उस सोच को target करती है<br/>
+जिससे substance meaningful लगता है।
+</p>
+
+<hr/>
+
+<h2>6️⃣ CBT के अनुसार Deprivation Myth कैसे बनता है</h2>
+
+<p><b>Situation:</b> Gutkha नहीं</p>
+<p><b>Automatic thought:</b> “कुछ missing है”</p>
+<p><b>Emotion:</b> खालीपन, loss, बेचैनी</p>
+<p><b>Behavior urge:</b> “एक बार ले लूँ?”</p>
+
+<p>
+⚠️ Gutkha problem नहीं है।<br/>
+Problem <b>automatic thought</b> है।
+</p>
+
+<hr/>
+
+<h2>7️⃣ Gutkha addiction का CBT triangle</h2>
+
+<pre>
+Situation:
+Gutkha नहीं
+
+Thought:
+“मैंने कुछ खो दिया”
+
+Emotion:
+Loss / Nostalgia
+
+Behavior:
+Gutkha लेने की urge
+</pre>
+
+<p><b>
+Thought बदले बिना behavior stable नहीं होता
+</b></p>
+
+<hr/>
+
+<h2>8️⃣ FACT → THOUGHT (authority illusion)</h2>
+<p>
+Addiction का सबसे खतरनाक illusion यही है कि:
+</p>
+<p><b>
+“मैंने कुछ खो दिया”<br/>
+यह thought नहीं,<br/>
+यह fact जैसा लगता है।
+</b></p>
+<p>
+Brain fact को challenge नहीं करता।<br/>
+Brain fact को debate नहीं करता।
+</p>
+<p>
+CBT का पहला deep काम यही है:
+</p>
+<p><b>
+इस “fact” को नीचे उतारकर<br/>
+सिर्फ एक <u>thought</u> बनाना।
+</b></p>
+<p>
+जब आप कहते हैं:
+</p>
+<p><b>
+“मुझे यह thought आई कि मैंने कुछ खो दिया”
+</b></p>
+<p>
+तो brain में status बदलता है:
+</p>
+<ul>
+<li>पहले: command</li>
+<li>अब: event</li>
+</ul>
+<p>
+यहीं addiction की authority crack होती है।
+</p>
+
+<hr/>
+
+<h2>9️⃣ THOUGHT ≠ SELF (identity separation)</h2>
+<p>
+Addiction तब तक powerful रहती है<br/>
+जब तक thought “मैं” बन जाती है।
+</p>
+<p>
+CBT यह separation सिखाती है:
+</p>
+<p><b>
+“यह मेरी feeling नहीं है,<br/>
+यह एक thought है जो आई है”
+</b></p>
+<p>
+जब thought “मैं” से अलग होती है:
+</p>
+<ul>
+<li>emotion को fuel नहीं मिलता</li>
+<li>urge loose पड़ती है</li>
+<li>myth oxygen खो देता है</li>
+</ul>
+<p>
+यह separation intellectual नहीं,<br/>
+<b>experiential</b> होती है।
+</p>
+
+<hr/>
+
+<h2>🔟 Romantic Recall (memory illusion)</h2>
+<p>
+Allen Carr इसे कहते हैं — <b>Romantic Illusion</b><br/>
+CBT इसे कहती है — <b>Selective Memory Bias</b>
+</p>
+<p>
+Brain क्या करता है:
+</p>
+<ul>
+<li>pain delete करता है</li>
+<li>relief highlight करता है</li>
+</ul>
+<p>
+याद आता है:
+</p>
+<ul>
+<li>fake calm</li>
+<li>“मज़ेदार” moment</li>
+</ul>
+<p>
+भूल जाता है:
+</p>
+<ul>
+<li>मजबूरी</li>
+<li>guilt</li>
+<li>dependence</li>
+<li>बार-बार की बेचैनी</li>
+</ul>
+<p>
+Addiction memory editor है,<br/>
+truth teller नहीं।
+</p>
+
+<hr/>
+
+<h2>1️⃣1️⃣ CBT cognitive distortions</h2>
+<ul>
+<li>“Bas एक से कुछ नहीं होता”</li>
+<li>“अभी stress ज़्यादा है”</li>
+<li>“Life boring हो जाएगी”</li>
+<li>“सब लोग लेते हैं”</li>
+</ul>
+<p><b>
+Thought सच लग सकता है,<br/>
+पर सच नहीं होता
+</b></p>
+
+<hr/>
+
+<h2>1️⃣2️⃣ Loss framing → Freedom framing</h2>
+<p>
+Myth बोलता है:
+</p>
+<p><b>“कुछ चला गया”</b></p>
+<p>
+CBT frame बदलती है:
+</p>
+<p><b>“एक problem चली गई”</b></p>
+<p>
+Reality same रहती है,<br/>
+story बदल जाती है —<br/>
+और relapse का रास्ता बंद हो जाता है।
+</p>
+
+<hr/>
+
+<h2>1️⃣3️⃣ Deprivation Myth का असली नुकसान</h2>
+<p>
+अगर आप मान लेते हैं — “मैंने कुछ खो दिया”
+</p>
+<ul>
+<li>mourning</li>
+<li>nostalgia</li>
+<li>comparison</li>
+</ul>
+<p>
+Comparison हमेशा relapse की तरफ ले जाता है।
+</p>
+
+<hr/>
+
+<h2>1️⃣4️⃣ Feeling बनाम Fact</h2>
+<p><b>Feeling ≠ Fact</b></p>
+<p>
+Feeling old wiring का echo है।<br/>
+Fact addiction का exit है।
+</p>
+
+<hr/>
+
+<h2>1️⃣5️⃣ सही inner posture</h2>
+<ul>
+<li>यादें analyze नहीं</li>
+<li>comparison नहीं</li>
+<li>label — “ये deprivation myth है”</li>
+</ul>
+
+<hr/>
+
+<h2>1️⃣6️⃣ Non-tobacco user mindset</h2>
+<p>
+Non-tobacco user loss count नहीं करता।
+</p>
+<p><b>
+“जो गया, वो बोझ था”
+</b></p>
+
+<hr/>
+
+<h2>1️⃣7️⃣ Deprivation Myth end point</h2>
+<p>
+जब brain सीख लेता है कि कुछ छीना नहीं गया:
+</p>
+<ul>
+<li>craving emotional नहीं रहती</li>
+<li>urge powerless हो जाती है</li>
+<li>relapse का आख़िरी hook टूट जाता है</li>
+</ul>
+<p>
+यहीं addiction psychologically खत्म होती है।
+</p>
+
+<hr/>
+
+<h2>🧠 CBT — ACTUAL THOUGHT CHANGING MECHANISM (ULTRA DEEP)</h2>
+
+<p><b>
+CBT thought replace नहीं करती,<br/>
+CBT thought की authority खत्म करती है
+</b></p>
+
+<p>
+Thought कोई sentence नहीं है।
+</p>
+<p>
+Thought = <b>Prediction + Memory + Emotion</b><br/>
+का compressed packet है।
+</p>
+
+<p>
+Addicted brain में rule होता है:
+</p>
+<p><b>
+जो thought आई,<br/>
+वही instruction है
+</b></p>
+
+<hr/>
+
+<h3>Step 1 — Authority Strip (Decentering)</h3>
+<p>
+“मुझे यह thought आई”
+</p>
+<p>
+Thought command से event बन जाती है।
+</p>
+
+<hr/>
+
+<h3>Step 2 — Source Discounting</h3>
+<p>
+CBT दिखाती है कि thought आई है:
+</p>
+<ul>
+<li>habit memory से</li>
+<li>conditioning से</li>
+<li>withdrawal echo से</li>
+</ul>
+<p>
+Present reality से नहीं।
+</p>
+
+<hr/>
+
+<h3>Step 3 — Prediction Error</h3>
+<p>
+Thought predict करती है:
+</p>
+<p><b>
+“अगर gutkha नहीं लिया,<br/>
+तो कुछ गलत होगा”
+</b></p>
+<p>
+Reality:
+</p>
+<ul>
+<li>gutkha नहीं लिया</li>
+<li>कुछ catastrophic नहीं हुआ</li>
+</ul>
+<p>
+Brain को मिलता है — <b>Prediction Error</b><br/>
+Repeated error → model update
+</p>
+
+<hr/>
+
+<h3>Step 4 — Emotional Decoupling</h3>
+<p>
+Belief कमजोर → emotion कमजोर → urgency कमजोर
+</p>
+
+<hr/>
+
+<h3>Step 5 — Myth Starvation (repeat without reward)</h3>
+<p>
+Thought आई,<br/>
+label हुई,<br/>
+ignore हुई।
+</p>
+<p>
+ना action मिला,<br/>
+ना emotional reward।
+</p>
+<p>
+Brain सीखता है:
+</p>
+<p><b>
+“यह thought irrelevant है”
+</b></p>
+<p>
+Relevance गिरती है → frequency गिरती है → extinction
+</p>
+
+<hr/>
+
+<h3>Final Result</h3>
+<p>
+Thought content वही रहता है,<br/>
+लेकिन उसकी authority खत्म हो जाती है।
+</p>
+<p>
+Brain उसे generate करना बंद कर देता है।
+</p>
+
+<hr/>
+
+<h2>DAY 7 FINAL LOCK LINE</h2>
+<p><b>
+मैंने कुछ छोड़ा नहीं है,<br/>
+मैंने कुछ खोया नहीं है —<br/>
+मैं बस उस भ्रम से बाहर आया हूँ<br/>
+जिसे addiction pleasure कहती थी।
+</b></p>
+
+</section>
+</section>
+<section id="day8" class="screen">
+<!-- ================================================= -->
+<!-- DAY 8 — QUIT DATE                                 -->
+<!-- FINAL | COMPLETE | IRREVERSIBLY LOCKED            -->
+<!-- WORD-TO-WORD SAME CONTENT                         -->
+<!-- PASTE ONLY | NO CUT | NO PARAPHRASE               -->
+<!-- ================================================= -->
+
+<section class="day-content day-8">
+
+<h1>DAY 8 — QUIT DATE</h1>
+<h3>“आज मैंने gutkha नहीं छोड़ा — आज मैंने अपना future साफ़ किया”</h3>
+
+<hr/>
+
+<h2>1️⃣ Quit Date को दिमाग गलत तरह से क्यों समझता है</h2>
+<p>
+अक्सर Quit Date को ऐसे देखा जाता है:
+</p>
+<p><b>“आज से मुझे gutkha नहीं लेना”</b></p>
+<p>
+इस frame में दिमाग तुरंत समझता है:
+</p>
+<ul>
+<li>control</li>
+<li>sacrifice</li>
+<li>struggle</li>
+</ul>
+<p>
+और फिर अंदर से बोलता है:
+</p>
+<p><b>“तो मैं कुछ खो रहा हूँ”</b></p>
+<p>
+यही addiction का favourite angle है।
+</p>
+
+<hr/>
+
+<h2>2️⃣ Quit Date का असली psychological मतलब</h2>
+<p>
+Quit Date कोई calendar की तारीख नहीं है।
+</p>
+<p>
+Quit Date एक <b>internal decision finalization</b> है।
+</p>
+<p>
+Quit Date का असली मतलब है:
+</p>
+<p><b>
+“मेरे future में gutkha की कोई जगह नहीं है”
+</b></p>
+<p>
+यह “आज नहीं” का फैसला नहीं,
+</p>
+<p>
+यह <b>“कभी नहीं” का clarity-based acceptance</b> है।
+</p>
+
+<hr/>
+
+<h2>3️⃣ WHY QUIT — surface reasons क्यों काम नहीं करते</h2>
+<p>
+Health, family, money — ये सब सही हैं,
+</p>
+<p>
+लेकिन दिमाग के deepest सवाल का जवाब नहीं देते।
+</p>
+<p>
+दिमाग पूछता है:
+</p>
+<p><b>“अभी discomfort क्यों सहूँ?”</b></p>
+<p>
+इसका जवाब है:
+</p>
+<p><b>
+Gutkha discomfort को खत्म नहीं करता,<br/>
+gutkha discomfort को पैदा करके<br/>
+उसी को राहत के नाम पर बेचता है
+</b></p>
+<p>
+आप gutkha इसलिए लेते थे क्योंकि:
+</p>
+<ul>
+<li>वह normal feeling वापस देता था</li>
+<li>जो उसी ने छीनी थी</li>
+</ul>
+<p>
+Quit करना मतलब:
+</p>
+<p><b>fake relief system से बाहर आना</b></p>
+
+<hr/>
+
+<h2>4️⃣ Quit Date पर दिमाग डर क्यों दिखाता है</h2>
+<p>
+Quit Date पर दिमाग कहता है:
+</p>
+<ul>
+<li>“अब कभी नहीं?”</li>
+<li>“future में भी नहीं?”</li>
+</ul>
+<p>
+यह डर withdrawal का नहीं है।
+</p>
+<p>
+यह <b>option loss का डर</b> है।
+</p>
+<p>
+Addicted brain का भरोसा होता है:
+</p>
+<p><b>“अगर बहुत बुरा लगा, तो le lunga”</b></p>
+<p>
+Quit Date पर यह escape option बंद होता है।
+</p>
+
+<hr/>
+
+<h2>5️⃣ Quit Date = struggle की शुरुआत नहीं, struggle का अंत</h2>
+<p>
+Struggle तब होती है जब:
+</p>
+<ul>
+<li>option खुला रहता है</li>
+<li>दिमाग रोज़ debate करता है</li>
+</ul>
+<p>
+Quit Date पर:
+</p>
+<ul>
+<li>debate खत्म</li>
+<li>bargaining खत्म</li>
+<li>decision lock</li>
+</ul>
+<p>
+इसीलिए कई लोगों को Quit Date के बाद
+</p>
+<p>
+अजीब-सा relief महसूस होता है।
+</p>
+
+<hr/>
+
+<h2>6️⃣ Quit Date और identity का lock</h2>
+<p>
+Day 6 पर identity बनी:
+</p>
+<p><b>“I am non-tobacco user now”</b></p>
+<p>
+Quit Date पर identity test नहीं होती,
+</p>
+<p><b>identity seal होती है</b>।
+</p>
+<p>
+अब यह सवाल नहीं रहता:
+</p>
+<p><b>“क्या ले सकता हूँ?”</b></p>
+<p>
+अब unconscious level पर रहता है:
+</p>
+<p><b>“यह मेरे option में ही नहीं”</b></p>
+
+<hr/>
+
+<h2>7️⃣ Quit Date और future का असली connection</h2>
+<p>
+Addiction future पर जिंदा रहती है।
+</p>
+<p>
+जब तक दिमाग कहता है:
+</p>
+<p><b>“कभी तो मिलेगा”</b></p>
+<p>
+तब तक addiction active रहती है।
+</p>
+<p>
+Quit Date पर आप future clear करते हैं:
+</p>
+<p><b>
+“Mera future gutkha ke saath connected nahi hai”
+</b></p>
+<p>
+Future clear होते ही:
+</p>
+<ul>
+<li>present हल्का होता है</li>
+<li>cravings hollow लगने लगती हैं</li>
+</ul>
+
+<hr/>
+
+<h1>DAY 8 — FUTURE BENEFITS</h1>
+<h3>“Future में क्या बदलेगा — जैसा सच में होता है”</h3>
+
+<hr/>
+
+<h2>8️⃣ सबसे पहला और सबसे सच्चा बदलाव</h2>
+<p><b>दिमाग हल्का लगने लगता है</b></p>
+<p>
+कोई excitement नहीं,
+</p>
+<p>
+कोई “high” नहीं।
+</p>
+<p>
+बस:
+</p>
+<ul>
+<li>gutkha-related background thinking बंद</li>
+<li>“kab milega / kaise milega” loop बंद</li>
+<li>invisible tension हटती है</li>
+</ul>
+<p>
+आप notice करते हैं:
+</p>
+<p><b>
+“मैं काम कर रहा हूँ,<br/>
+और gutkha दिमाग में चल ही नहीं रहा”
+</b></p>
+<p>
+यह खुशी नहीं,
+</p>
+<p><b>mental noise का कम होना</b> है।
+</p>
+
+<hr/>
+
+<h2>9️⃣ Stress का response बदलता है</h2>
+<p>
+Future में stress आएगा।
+</p>
+<p>
+लेकिन response बदलेगा।
+</p>
+<p>
+पहले:
+</p>
+<ul>
+<li>stress → बेचैनी → gutkha</li>
+</ul>
+<p>
+बाद में:
+</p>
+<ul>
+<li>stress → discomfort → थोड़ी देर बाद normal</li>
+</ul>
+<p>
+आप notice करते हैं:
+</p>
+<p><b>
+“अब stress में turant कुछ लेने का मन नहीं करता”
+</b></p>
+<p>
+Stress वही है,
+</p>
+<p><b>stress से भागने की आदत खत्म</b>।
+</p>
+
+<hr/>
+
+<h2>🔟 Emotions stable हो जाते हैं</h2>
+<p>
+Quit के बाद:
+</p>
+<ul>
+<li>emotions dull नहीं होते</li>
+<li>emotions dramatic भी नहीं रहते</li>
+</ul>
+<p>
+बस:
+</p>
+<ul>
+<li>anger आता है → चला जाता है</li>
+<li>boredom आता है → pass हो जाता है</li>
+<li>sadness आती है → settle हो जाती है</li>
+</ul>
+<p>
+आप सोचते हैं:
+</p>
+<p><b>
+“पहले emotions इतने intense क्यों लगते थे?”
+</b></p>
+<p>
+क्योंकि nicotine उन्हें artificial बना रहा था।
+</p>
+
+<hr/>
+
+<h2>1️⃣1️⃣ Craving future में कैसी लगती है</h2>
+<p>
+Craving पूरी तरह गायब नहीं होती।
+</p>
+<p>
+पर उसका nature बदल जाता है।
+</p>
+<p>
+पहले:
+</p>
+<ul>
+<li>pressure</li>
+<li>urgency</li>
+<li>fight</li>
+</ul>
+<p>
+बाद में:
+</p>
+<ul>
+<li>एक thought</li>
+<li>बिना emotion</li>
+<li>बिना demand</li>
+</ul>
+<p>
+आप कहते हैं:
+</p>
+<p><b>
+“आई थी, पर कुछ खास नहीं लगा”
+</b></p>
+<p>
+यही <b>psychological death of craving</b> है।
+</p>
+
+<hr/>
+
+<h2>1️⃣2️⃣ Boredom के साथ relation बदलता है</h2>
+<p>
+Future में boredom आएगा,
+</p>
+<p>
+पर वह dangerous नहीं लगेगा।
+</p>
+<p>
+पहले:
+</p>
+<ul>
+<li>boredom = problem</li>
+<li>gutkha solution</li>
+</ul>
+<p>
+बाद में:
+</p>
+<ul>
+<li>boredom = normal pause</li>
+</ul>
+<p>
+आप:
+</p>
+<ul>
+<li>चुप बैठ सकते हैं</li>
+<li>wait कर सकते हैं</li>
+<li>बिना phone / gutkha के</li>
+</ul>
+<p>
+यह skill आपने सीखी नहीं,
+</p>
+<p><b>वह naturally वापस आई</b>।
+</p>
+
+<hr/>
+
+<h2>1️⃣3️⃣ Self-control नहीं, self-trust बढ़ता है</h2>
+<p>
+आप future में यह नहीं कहते:
+</p>
+<p><b>“मैं बहुत strong हूँ”</b></p>
+<p>
+पर आप feel करते हैं:
+</p>
+<p><b>“मैं खुद को handle कर सकता हूँ”</b></p>
+<p>
+इसका मतलब:
+</p>
+<ul>
+<li>discomfort से डर नहीं</li>
+<li>guilt कम</li>
+<li>decisions साफ़</li>
+</ul>
+<p>
+यह confidence loud नहीं,
+</p>
+<p><b>stable होता है</b>।
+</p>
+
+<hr/>
+
+<h2>1️⃣4️⃣ Social situations में silent relief</h2>
+<p>
+Future में:
+</p>
+<ul>
+<li>छुप-छुप कर लेने की tension नहीं</li>
+<li>smell / timing / packet का stress नहीं</li>
+<li>guilt नहीं</li>
+</ul>
+<p>
+आप बस present रहते हैं।
+</p>
+<p>
+इस relief की value
+</p>
+<p>
+मिलने के बाद समझ आती है।
+</p>
+
+<hr/>
+
+<h2>1️⃣5️⃣ Health में realistic बदलाव</h2>
+<p>
+कोई झूठे promises नहीं:
+</p>
+<ul>
+<li>taste धीरे-धीरे normal</li>
+<li>सांस थोड़ी बेहतर</li>
+<li>सुबह heaviness कम</li>
+</ul>
+<p>
+सब कुछ एक साथ नहीं,
+</p>
+<p><b>पर direction clear</b>।
+</p>
+
+<hr/>
+
+<h2>1️⃣6️⃣ सबसे बड़ा future benefit</h2>
+<p><b>
+Life tobacco के around organise नहीं रहती
+</b></p>
+<p>
+Future में:
+</p>
+<ul>
+<li>दिन gutkha के हिसाब से plan नहीं होता</li>
+<li>mood tobacco से decide नहीं होता</li>
+<li>identity addiction से define नहीं होती</li>
+</ul>
+<p>
+आप बस यह सोचते हैं:
+</p>
+<p><b>
+“ये चीज़ अब मेरी life का topic ही नहीं”
+</b></p>
+
+<hr/>
+
+<h2>DAY 8 — FINAL CORE LINE</h2>
+<p><b>
+“Quit Date का असली फायदा ये नहीं<br/>
+कि life perfect हो जाती है —<br/>
+असल फायदा ये है<br/>
+कि life tobacco ke bina<br/>
+normal chalne lagती है।”
+</b></p>
+
+</section>
+</section>
+<section id="day9" class="screen">
+<!-- ================================================= -->
+<!-- DAY 9 — NEW CONDITIONING (AFTER QUIT)             -->
+<!-- FINAL | COMPLETE | PERMANENTLY LOCKED             -->
+<!-- WORD-TO-WORD SAME CONTENT                         -->
+<!-- HINDI UI | MINIMUM ENGLISH (TECHNICAL ONLY)       -->
+<!-- PASTE ONLY | NO CUT | NO PARAPHRASE               -->
+<!-- ================================================= -->
+
+<section class="day-content day-9">
+
+<h1>DAY 9 — नई Conditioning (Quit के बाद)</h1>
+<h3>“Quit के बाद जो हो रहा है, वो addiction नहीं — दिमाग की पुरानी training का टूटना है”</h3>
+
+<hr/>
+
+<h2>1️⃣ Pavlov का Dog — Addiction का exact brain model</h2>
+<p>
+Pavlov ने यह नहीं खोजा कि कुत्ता कमज़ोर है।
+</p>
+<p>
+उसने यह खोजा कि:
+</p>
+<p><b>
+दिमाग signal और result को जोड़ लेता है
+</b></p>
+<ul>
+<li>Bell + food → saliva</li>
+<li>Repeat → learning</li>
+<li>Food हटा दिया</li>
+<li>Bell → saliva फिर भी आया</li>
+</ul>
+<p>
+Dog:
+</p>
+<ul>
+<li>addicted नहीं था</li>
+<li>choice नहीं ले रहा था</li>
+</ul>
+<p>
+Dog <b>conditioned</b> था।
+</p>
+
+<hr/>
+
+<h2>2️⃣ Gutkha addiction = Pavlovian conditioning (मानव रूप)</h2>
+<p>
+आपके जीवन में ये signals थे:
+</p>
+<ul>
+<li>चाय</li>
+<li>बाइक</li>
+<li>खाना खत्म</li>
+<li>stress</li>
+<li>boredom</li>
+</ul>
+<p>
+हर signal के बाद gutkha मिला।
+</p>
+<p>
+दिमाग ने सीख लिया:
+</p>
+<p><b>
+“ये signal आए = gutkha चाहिए”
+</b></p>
+<p>
+यह आदत नहीं थी,
+</p>
+<p>
+यह <b>सीखी हुई automatic response</b> थी।
+</p>
+
+<hr/>
+
+<h2>3️⃣ Quit के बाद भी urge क्यों आती है (सबसे बड़ा भ्रम)</h2>
+<p>
+Quit के बाद लोग कहते हैं:
+</p>
+<p><b>
+“मैंने तो छोड़ दिया, फिर ये क्यों?”
+</b></p>
+<p>
+सच:
+</p>
+<p><b>
+Substance हट गई है,<br/>
+पर conditioning अभी जीवित है
+</b></p>
+<p>
+जैसे:
+</p>
+<ul>
+<li>Pavlov ने food हटाया</li>
+<li>saliva कुछ समय तक चलता रहा</li>
+</ul>
+<p>
+यह failure नहीं,
+</p>
+<p>
+<b>learning का middle phase</b> है।
+</p>
+
+<hr/>
+
+<h2>4️⃣ यह craving नहीं है — यह conditioned reflex है</h2>
+<p>
+Craving = किसी चीज़ की वास्तविक ज़रूरत
+</p>
+<p>
+यहाँ जो आता है:
+</p>
+<ul>
+<li>अचानक thought</li>
+<li>बिना कारण</li>
+<li>बिना demand</li>
+</ul>
+<p>
+यह:
+</p>
+<ul>
+<li>आता है</li>
+<li>peak करता है</li>
+<li>चला जाता है</li>
+</ul>
+<p>
+यह <b>memory-based reflex</b> है, इच्छा नहीं।
+</p>
+
+<hr/>
+
+<h2>5️⃣ Pavlov का सबसे बड़ा नियम (Extinction)</h2>
+<p>
+Conditioning तभी टूटती है जब:
+</p>
+<p><b>
+Signal आए<br/>
+और reward न मिले
+</b></p>
+<p>
+Bell → food नहीं
+</p>
+<p>
+Quit के बाद:
+</p>
+<ul>
+<li>signal आता है</li>
+<li>gutkha नहीं</li>
+</ul>
+<p>
+हर बार:
+</p>
+<p><b>
+दिमाग update होता है
+</b></p>
+
+<hr/>
+
+<h2>6️⃣ Conditioning का natural curve</h2>
+<ul>
+<li>शुरुआत में ज़्यादा</li>
+<li>फिर कम</li>
+<li>फिर random</li>
+<li>फिर ख़त्म</li>
+</ul>
+<p>
+बीच में जो spike आता है:
+</p>
+<p><b>
+वो extinction burst है, relapse नहीं
+</b></p>
+
+<hr/>
+
+<h2>7️⃣ Late urges क्यों आती हैं (Extinction burst)</h2>
+<p>
+7–15 दिन बाद कभी अचानक:
+</p>
+<ul>
+<li>तेज़ urge</li>
+<li>बिना वजह</li>
+</ul>
+<p>
+दिमाग आख़िरी बार check करता है:
+</p>
+<p><b>
+“शायद अब भी काम करे?”
+</b></p>
+<p>
+Reward नहीं मिला →
+</p>
+<p><b>
+conditioning permanently collapse
+</b></p>
+
+<hr/>
+
+<h2>8️⃣ सबसे आम गलती (जो recovery slow करती है)</h2>
+<ul>
+<li>analyze करना</li>
+<li>डरना</li>
+<li>लड़ना</li>
+</ul>
+<p>
+दिमाग सीखता है:
+</p>
+<p><b>
+“ये signal important है”
+</b></p>
+<p>
+और conditioning ज़िंदा रहती है।
+</p>
+
+<hr/>
+
+<h2>9️⃣ सही response (learning के लिए)</h2>
+<p>
+Signal आए:
+</p>
+<ul>
+<li>notice</li>
+<li>label: “ये conditioned reflex है”</li>
+<li>कोई action नहीं</li>
+</ul>
+<p>
+बस।
+</p>
+
+<hr/>
+
+<h2>🔟 Relapse illusion</h2>
+<p>
+दिमाग कहता है:
+</p>
+<p><b>
+“Urge आई = relapse”
+</b></p>
+<p>
+गलत।
+</p>
+<p>
+सच:
+</p>
+<p><b>
+Relapse तब होता है<br/>
+जब reward मिलता है
+</b></p>
+<p>
+Thought आना recovery है।
+</p>
+
+<hr/>
+
+<h2>1️⃣1️⃣ Slip vs Relapse</h2>
+<p><b>Slip नहीं है:</b></p>
+<ul>
+<li>thought</li>
+<li>urge</li>
+<li>discomfort</li>
+</ul>
+<p><b>Relapse है:</b></p>
+<ul>
+<li>reward मिल जाना</li>
+</ul>
+<p>
+Reward नहीं मिला → learning जारी।
+</p>
+
+<hr/>
+
+<h2>1️⃣2️⃣ “एक बार” thought — सबसे बड़ा धोखा</h2>
+<ul>
+<li>“सिर्फ एक बार”</li>
+<li>“test कर लें”</li>
+<li>“अब control है”</li>
+</ul>
+<p>
+यह curiosity नहीं,
+</p>
+<p><b>
+prediction test
+</b></p>
+
+<hr/>
+
+<h2>1️⃣3️⃣ Pavlov + “एक बार”</h2>
+<p>
+Bell + एक बार food →
+</p>
+<p><b>
+पूरी conditioning वापस
+</b></p>
+<p>
+Signal + एक gutkha →
+</p>
+<p><b>
+पूरा system reboot
+</b></p>
+
+<hr/>
+
+<h2>1️⃣4️⃣ LAW OF TOBACCO — ULTRA DEEP</h2>
+<p><b>
+“Tobacco मात्रा से नहीं,<br/>
+पहली खुराक से चलता है”
+</b></p>
+
+<p>
+यह moral बात नहीं है।
+</p>
+<p>
+यह <b>दिमाग का नियम (brain law)</b> है।
+</p>
+
+<h3>एक खुराक असल में क्या करती है</h3>
+<ul>
+<li>dopamine spike</li>
+<li>relief signal</li>
+<li>memory circuits ON</li>
+<li>पुरानी identity जागती है</li>
+</ul>
+<p><b>
+एक खुराक = system reboot
+</b></p>
+
+<h3>Domino Effect (real chain)</h3>
+<ol>
+<li>Dopamine flicker</li>
+<li>Reward memory revive</li>
+<li>Prediction active</li>
+<li>पुरानी identity जागती</li>
+<li>अगली craving generate</li>
+<li>control fight</li>
+<li>guilt</li>
+<li>justification</li>
+<li>repeat</li>
+</ol>
+
+<p>
+यह सब seconds–minutes में।
+</p>
+
+<h3>“100000+ खुराक” का सही मतलब</h3>
+<p>
+मतलब यह नहीं कि आप तुरंत 100000 gutkha खाओगे।
+</p>
+<p><b>
+मतलब यह है कि<br/>
+एक खुराक future के<br/>
+हज़ारों moments को infect कर देती है
+</b></p>
+
+<h3>Law of Learning</h3>
+<p><b>
+Reward मिला = behavior सही<br/>
+Reward नहीं मिला = behavior मरता है
+</b></p>
+
+<p>
+इसलिए tobacco में:
+</p>
+<p><b>
+“एक बार” नहीं होता
+</b></p>
+
+<hr/>
+
+<h2>1️⃣5️⃣ Body vs Mind confusion</h2>
+<p>
+Body:
+</p>
+<ul>
+<li>nicotine free</li>
+</ul>
+<p>
+Mind:
+</p>
+<ul>
+<li>learning process में</li>
+</ul>
+<p>
+इसलिए urge psychological है, physical नहीं।
+</p>
+
+<hr/>
+
+<h2>1️⃣6️⃣ Confidence wobble</h2>
+<p>
+दिमाग कहता है:
+</p>
+<p><b>
+“मैं ठीक जा रहा था, फिर ये क्यों?”
+</b></p>
+<p>
+यह doubt:
+</p>
+<ul>
+<li>normal है</li>
+<li>temporary है</li>
+</ul>
+<p>
+यह collapse नहीं,
+</p>
+<p><b>
+final update से पहले का shake
+</b></p>
+
+<hr/>
+
+<h2>1️⃣7️⃣ Overconfidence trap</h2>
+<p>
+“अब strong हो गया हूँ”
+</p>
+<p>
+“test कर सकता हूँ”
+</p>
+<p><b>
+यह relapse का fastest रास्ता है
+</b></p>
+
+<hr/>
+
+<h2>1️⃣8️⃣ Day 9 का सबसे बड़ा सत्य</h2>
+<p><b>
+आप लड़ नहीं रहे<br/>
+आप सह नहीं रहे<br/>
+आप दिमाग को data दे रहे हो
+</b></p>
+<p>
+और दिमाग:
+</p>
+<p><b>
+data से ही सीखता है
+</b></p>
+
+<hr/>
+
+<h2>DAY 9 — FINAL ABSOLUTE LAW</h2>
+<p><b>
+“Quit के बाद जो भी आता है —<br/>
+urge, thought, spike, doubt —<br/>
+वो addiction नहीं,<br/>
+conditioning के मरने की प्रक्रिया है।<br/>
+लेकिन एक खुराक<br/>
+पूरे system को फिर से ज़िंदा कर देती है।”
+</b></p>
+
+</section>
+</section>
+<section id="day10" class="screen">
+<!-- ================================================= -->
+<!-- DAY 10 — FINAL MERGED CONTENT                     -->
+<!-- LONG-TERM STABILITY + RELAPSE HANDLING            -->
+<!-- PERMANENTLY LOCKED                                -->
+<!-- WORD-TO-WORD SAME | NO CUT | NO PARAPHRASE        -->
+<!-- HINDI UI | MINIMUM ENGLISH (TECHNICAL ONLY)       -->
+<!-- PASTE ONLY                                        -->
+<!-- ================================================= -->
+
+<section class="day-content day-10">
+
+<h1>DAY 10 — स्थायी आज़ादी (Long-Term Stability)</h1>
+<h3>“अब quitting खत्म हो गई — अब normal life शुरू होती है”</h3>
+
+<hr/>
+
+<h2>1️⃣ Day 10 का असली role (सबसे गलत समझा गया दिन)</h2>
+<p>
+Day 10 का मतलब यह नहीं है:
+</p>
+<ul>
+<li>“अब सब आसान हो गया”</li>
+<li>“अब कुछ करना नहीं पड़ेगा”</li>
+</ul>
+<p>
+Day 10 का असली मतलब है:
+</p>
+<p><b>
+अब addiction खत्म नहीं हो रही —<br/>
+अब आपकी life बिना addiction के चलना सीख रही है
+</b></p>
+<p>
+यहीं लोग confuse होते हैं।
+</p>
+
+<hr/>
+
+<h2>2️⃣ सबसे बड़ा illusion: “अब खतरा खत्म हो गया”</h2>
+<p>
+Addiction का आख़िरी trick होता है:
+</p>
+<p><b>“अब तो तुम safe हो”</b></p>
+<p>
+यह thought सुनने में अच्छा लगता है,
+</p>
+<p>
+पर यही <b>सबसे खतरनाक illusion</b> है।
+</p>
+<p>
+क्यों?
+</p>
+<p>
+क्योंकि addiction:
+</p>
+<ul>
+<li>habits से नहीं</li>
+<li><b>identity boundaries से</b> मरती है</li>
+</ul>
+<p>
+Day 10 पर identity boundary seal होती है।
+</p>
+
+<hr/>
+
+<h2>3️⃣ Long-term freedom का पहला rule (सबसे महत्वपूर्ण)</h2>
+<p><b>
+आप अब recover नहीं कर रहे<br/>
+आप अब abstain नहीं कर रहे<br/>
+आप अब fight नहीं कर रहे
+</b></p>
+<p>
+आप बस यह fact जी रहे हो:
+</p>
+<p><b>
+“Tobacco meri life ka option hi nahi hai”
+</b></p>
+<p>
+यही boundary:
+</p>
+<ul>
+<li>cravings को irrelevant बनाती है</li>
+<li>relapse को impossible नहीं, <b>unnecessary</b> बनाती है</li>
+</ul>
+
+<hr/>
+
+<h2>4️⃣ Relapse future में क्यों नहीं होता (real psychology)</h2>
+<p>
+Relapse तब होता है जब:
+</p>
+<ul>
+<li>brain को लगता है “option open hai”</li>
+</ul>
+<p>
+Day 10 पर:
+</p>
+<ul>
+<li>option permanently close</li>
+</ul>
+<p>
+Brain simple है:
+</p>
+<p><b>
+Jis cheez ka option hi nahi,<br/>
+us par energy waste nahi karta
+</b></p>
+<p>
+Isliye future में:
+</p>
+<ul>
+<li>thoughts aate-aate रुक जाते हैं</li>
+<li>urges बिना intensity के मर जाती हैं</li>
+</ul>
+
+<hr/>
+
+<h2>5️⃣ Lifetime stability का असली engine</h2>
+<p>
+बहुत लोग सोचते हैं:
+</p>
+<p><b>“Control strong rakhना पड़ेगा”</b></p>
+<p>
+गलत।
+</p>
+<p>
+Control short-term tool है।<br/>
+Stability long-term structure है।
+</p>
+<p><b>Stability ka engine:</b></p>
+<ul>
+<li>clarity</li>
+<li>identity</li>
+<li>no-reward rule</li>
+</ul>
+<p>
+Jab reward zero रहता है:
+</p>
+<p><b>
+learning permanently बंद हो जाती है
+</b></p>
+
+<hr/>
+
+<h2>6️⃣ Slip का डर क्यों धीरे-धीरे गायब हो जाता है</h2>
+<p>
+शुरुआत में brain बोलता है:
+</p>
+<p><b>“Agar galti ho gayi to?”</b></p>
+<p>
+Day 10 के बाद brain सीखता है:
+</p>
+<p><b>“Galti ka system hi nahi bacha”</b></p>
+<p>
+क्योंकि:
+</p>
+<ul>
+<li>guilt loop टूट चुका है</li>
+<li>justification loop मर चुका है</li>
+<li>ek-baar illusion collapse हो चुका है</li>
+</ul>
+
+<hr/>
+
+<h2>7️⃣ Emotional life ka long-term truth</h2>
+<p>
+Future में:
+</p>
+<ul>
+<li>stress आएगा</li>
+<li>boredom आएगा</li>
+<li>sadness आएगी</li>
+</ul>
+<p>
+लेकिन एक फर्क होगा:
+</p>
+<p><b>
+अब emotions solution नहीं माँगते
+</b></p>
+<p>
+पहले:
+</p>
+<p><b>emotion = gutkha</b></p>
+<p>
+अब:
+</p>
+<p><b>emotion = emotion</b></p>
+<p>
+यही emotional adulthood है।
+</p>
+
+<hr/>
+
+<h2>8️⃣ Sabse bada silent change (jo log miss kar dete hain)</h2>
+<p>
+एक दिन आप notice करेंगे:
+</p>
+<p><b>
+“Mujhe yaad hi nahi raha<br/>
+ki main kab gutkha leta tha”
+</b></p>
+<p>
+यह celebration moment नहीं होता,
+</p>
+<p>
+यह <b>normalisation moment</b> होता है।
+</p>
+<p>
+Addiction तब मरती है जब:
+</p>
+<p><b>
+वो topic ही नहीं रहती
+</b></p>
+
+<hr/>
+
+<h2>9️⃣ Overconfidence से बचाव (final safeguard)</h2>
+<p>
+Future में कभी thought आ सकता है:
+</p>
+<p><b>“Ab to main different hoon”</b></p>
+<p>
+Is thought ko fight नहीं करना।
+</p>
+<p>
+Bas ye fact याद रखना:
+</p>
+<p><b>
+“Different hone ka proof test nahi hota”
+</b></p>
+<p>
+Non-users test नहीं करते।<br/>
+Non-users experiment नहीं करते।
+</p>
+
+<hr/>
+
+<h2>🔟 Day 10 का सबसे बड़ा psychological protection</h2>
+<p><b>
+Aap apni life ko tobacco ke around organise hi nahi karte
+</b></p>
+<p>
+No counting<br/>
+No tracking<br/>
+No monitoring
+</p>
+<p>
+Sirf living।
+</p>
+<p>
+Monitoring addiction को ज़िंदा रखता है।<br/>
+Living addiction को irrelevant बनाता है।
+</p>
+
+<hr/>
+
+<h2>1️⃣1️⃣ Agar kabhi purana thought aaye to (lifetime rule)</h2>
+<p>
+Thought आए:
+</p>
+<ul>
+<li>“Ek baar”</li>
+<li>“Yaad aa gaya”</li>
+<li>“Kya farq padta hai”</li>
+</ul>
+<p>
+बस ek sach:
+</p>
+<p><b>
+“Ye thought meri taraf se nahi,<br/>
+ye purani conditioning ka last echo hai”
+</b></p>
+<p>
+No action = permanent silence।
+</p>
+
+<hr/>
+
+<h2>1️⃣2️⃣ Day 10 = Exit point</h2>
+<p>
+Day 10 ka matlab:
+</p>
+<ul>
+<li>program se exit</li>
+<li>addiction se exit</li>
+</ul>
+<p>
+Ab aap:
+</p>
+<ul>
+<li>patient nahi</li>
+<li>struggler nahi</li>
+<li>quitter bhi nahi</li>
+</ul>
+<p>
+Aap bas:
+</p>
+<p><b>
+normal non-tobacco human
+</b></p>
+
+<hr/>
+
+<h2>DAY 10 — LIFE LONG FOLLOWING RULE </h2>
+<p><b>
+“मैं हमेशा law of Tobacco को follow करूगा और कभी भी Tobacco /गुटखा की एक भी dose /खुराक नहीं लूँगा <br/>
+Tobacco /गुटखा मे domino effect होता है <br/>
+एक dose/खुराक का मतलब 10000000+ dose /खुराक as tobacco addiction have slippery slop ”
+</b></p>
+
+<hr/><hr/>
+
+<h1>DAY 10 — अगर Relapse हो जाए तो क्या करें</h1>
+<h3>“Relapse अंत नहीं है — response तय करता है कि आगे क्या होगा”</h3>
+
+<hr/>
+
+<h2>1️⃣ सबसे पहली और सबसे ज़रूरी स्पष्टता</h2>
+<p>
+Relapse का मतलब यह <b>नहीं</b> होता कि:
+</p>
+<ul>
+<li>आप कमज़ोर हैं</li>
+<li>आप असफल हो गए</li>
+<li>सब कुछ बर्बाद हो गया</li>
+</ul>
+<p>
+Relapse का असली मतलब सिर्फ यह है:
+</p>
+<p><b>
+पुरानी conditioning को एक बार reward मिल गया
+</b></p>
+<p>
+बस।
+</p>
+
+<hr/>
+
+<h2>2️⃣ Relapse के बाद सबसे ख़तरनाक चीज़ क्या होती है</h2>
+<p>
+सबसे ख़तरनाक चीज़ होती है:
+</p>
+<p><b>
+“अब तो सब खत्म हो गया” वाला विचार
+</b></p>
+<p>
+Relapse का नुकसान dose से नहीं,
+</p>
+<p><b>
+reaction से होता है
+</b></p>
+
+<hr/>
+
+<h2>3️⃣ Relapse के दो प्रकार</h2>
+
+<h3>Type 1: Single Event Relapse</h3>
+<ul>
+<li>एक बार लिया</li>
+<li>तुरंत पछतावा हुआ</li>
+<li>guilt आई</li>
+</ul>
+<p>
+अगर इसके बाद reward नहीं मिला:
+</p>
+<p><b>
+conditioning कमज़ोर होती है
+</b></p>
+
+<h3>Type 2: Collapse Relapse</h3>
+<ul>
+<li>“अब तो ले ही लिया”</li>
+<li>फिर दुबारा</li>
+<li>फिर लगातार</li>
+</ul>
+<p>
+यह तब होता है जब:
+</p>
+<p><b>
+identity टूट जाती है
+</b></p>
+
+<hr/>
+
+<h2>4️⃣ Relapse के तुरंत बाद दिमाग में क्या न करें</h2>
+<ul>
+<li>“अब छोड़ ही देते हैं”</li>
+<li>“कल से फिर से शुरू”</li>
+<li>“मुझसे नहीं होगा”</li>
+</ul>
+
+<hr/>
+
+<h2>5️⃣ Relapse के बाद सही internal response</h2>
+<p><b>
+“यह एक slip थी,<br/>
+मेरी identity नहीं”
+</b></p>
+
+<hr/>
+
+<h2>6️⃣ Identity को कैसे बचाया जाए</h2>
+<p><b>
+“मैं non-tobacco user हूँ<br/>
+जिससे एक बार slip हो गई”
+</b></p>
+
+<hr/>
+
+<h2>7️⃣ Guilt क्यों खतरनाक है</h2>
+<p>
+बेहतर attitude:
+</p>
+<p><b>
+ज़िम्मेदारी, बिना खुद को सज़ा दिए
+</b></p>
+
+<hr/>
+
+<h2>8️⃣ Relapse को learning में कैसे बदले</h2>
+<p><b>
+“इस moment का trigger क्या था?”
+</b></p>
+
+<hr/>
+
+<h2>9️⃣ Immediate Stop Law</h2>
+<p><b>
+एक dose पर रुकना संभव है
+</b></p>
+
+<hr/>
+
+<h2>🔟 “कल से” वाला जाल</h2>
+<p><b>
+Quit का कोई कल नहीं होता<br/>
+Quit हमेशा अभी होता है
+</b></p>
+
+<hr/>
+
+<h2>1️⃣1️⃣ Confidence कैसे लौटता है</h2>
+<p><b>
+Relapse के बाद अगली dose न लेना
+</b></p>
+
+<hr/>
+
+<h2>1️⃣2️⃣ Long-term सच्चाई</h2>
+<p><b>
+Relapse एक घटना है,<br/>
+पूरा system नहीं
+</b></p>
+
+<hr/>
+
+<h2>DAY 10 — RELAPSE CORE LAW</h2>
+<p><b>
+“Relapse का असली खतरा<br/>
+एक बार लेने में नहीं —<br/>
+उसके बाद अपनी identity छोड़ देने में है।<br/>
+जो अपनी identity थामे रखता है,<br/>
+वही relapse को भी recovery का हिस्सा बना देता है।”
+</b></p>
+
+</section>
+</section>
+
+<!-- ========== SETTINGS ========== -->
+<section id="settings" class="screen">
+
+  <div class="card"><strong>Font Size</strong><br>A / A+ / A++</div>
+
+  <div class="card"><strong>Theme</strong></div>
+
+  <div class="theme-btn" onclick="applyTheme('teal')">White + Teal</div>
+  <div class="theme-btn" onclick="applyTheme('softteal')">White + Soft Teal</div>
+  <div class="theme-btn" onclick="applyTheme('mint')">White + Mint</div>
+
+  <div class="card"><strong>Language</strong><br>Hindi (Locked)</div>
+
+</section>
+
+</main>
+
+<!-- ================= NAV ================= -->
+<nav>
+  <div onclick="openScreen('home')">🏠<br>Home</div>
+  <div onclick="openScreen('program')">📘<br>Program</div>
+  <div onclick="openScreen('settings')">⚙️<br>Settings</div>
+</nav>
+
+<!-- ================= LOGIC ================= -->
+<script>
+/* SCREEN SWITCH */
+function openScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* BACK LOGIC (SINGLE, CLEAN) */
+document.getElementById('backBtn').onclick = function(){
+  const active = document.querySelector('.screen.active').id;
+
+  if(active === 'home') return;
+
+  if(active.startsWith('day')){
+    openScreen('program');
+    return;
+  }
+
+  if(active === 'program' || active === 'settings'){
+    openScreen('home');
+  }
+};
+
+/* FONT */
+function setFont(size){
+  document.documentElement.style.setProperty('--font-base', size+'px');
+}
+
+/* THEMES */
+const THEMES = {
+  teal:{bg:'#fff',soft:'#f6f8f8',accent:'#009688'},
+  softteal:{bg:'#fff',soft:'#eef6f5',accent:'#4db6ac'},
+  mint:{bg:'#f3fbf8',soft:'#e9f6f1',accent:'#66cdaa'}
+};
+
+function applyTheme(name){
+  const t = THEMES[name];
+  document.documentElement.style.setProperty('--bg', t.bg);
+  document.documentElement.style.setProperty('--bg-soft', t.soft);
+  document.documentElement.style.setProperty('--accent', t.accent);
+}
+</script>
+
+</body>
+</html>
